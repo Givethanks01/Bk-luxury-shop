@@ -1,0 +1,1197 @@
+{
+ "store": {
+  "whatsapp": "2349165582429",
+  "email": "",
+  "announcement": "",
+  "rates": {
+   "USD": 1480,
+   "EUR": 1720
+  },
+  "delivery": {
+   "lagos": null,
+   "nigeria": null,
+   "international": null
+  }
+ },
+ "members": {
+  "open": true,
+  "discount": 10,
+  "price": 0,
+  "months": 12
+ },
+ "categories": [
+  [
+   "sets",
+   "Tracksuits"
+  ],
+  [
+   "jackets",
+   "Jackets"
+  ],
+  [
+   "tops",
+   "Tops & tees"
+  ],
+  [
+   "caps",
+   "Caps"
+  ],
+  [
+   "bottoms",
+   "Shorts & bottoms"
+  ]
+ ],
+ "ring": [
+  [
+   "world",
+   0
+  ],
+  [
+   "fade",
+   0
+  ],
+  [
+   "racer",
+   0
+  ],
+  [
+   "panel",
+   1
+  ],
+  [
+   "eyez",
+   0
+  ],
+  [
+   "classic",
+   2
+  ],
+  [
+   "vision",
+   0
+  ],
+  [
+   "trust",
+   0
+  ],
+  [
+   "fade",
+   1
+  ],
+  [
+   "masked",
+   1
+  ],
+  [
+   "wave",
+   1
+  ],
+  [
+   "tank",
+   0
+  ]
+ ],
+ "looks": [
+  {
+   "id": "wave",
+   "name": "Wave Tracksuit",
+   "blurb": "Black Wave set, head to toe.",
+   "front": "p/model-wave.webp",
+   "back": null,
+   "photo": "p/model-wave-photo.webp",
+   "items": [
+    [
+     "wave",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fade",
+   "name": "Fashion Fade",
+   "blurb": "The orange colour-block set.",
+   "front": "p/model-fade.webp",
+   "back": "p/model-fade-b.webp",
+   "photo": "p/model-fade-photo.webp",
+   "items": [
+    [
+     "fade",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "masked",
+   "name": "Masked Tee + Shorts",
+   "blurb": "Graphic tee and Bk_luxury shorts.",
+   "front": "p/model-masked.webp",
+   "back": "p/model-masked-b.webp",
+   "photo": "p/model-masked-photo.webp",
+   "items": [
+    [
+     "masked",
+     0
+    ],
+    [
+     "shorts",
+     0
+    ]
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "wave",
+   "name": "Wave Tracksuit",
+   "cat": "sets",
+   "price": 135000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Oversized zip track jacket and wide-leg track pants",
+    "Curved contrast piping, three sleeve stripes",
+    "Silver zip pockets, flower BK chest badge",
+    "Sold as a full set: jacket and joggers"
+   ],
+   "parts": [
+    "Wave track jacket",
+    "Wave wide-leg track pants"
+   ],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/wave-black-f.webp",
+     "back": null,
+     "model": {
+      "front": "p/model-wave.webp",
+      "back": null
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/wave-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 0
+  },
+  {
+   "id": "fade",
+   "name": "Fashion Fade Tracksuit",
+   "cat": "sets",
+   "price": 120000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Colour-block track jacket and joggers",
+    "Fashion Fade chest graphic, diagonal sash",
+    "Full set: jacket and joggers"
+   ],
+   "parts": [
+    "Fashion Fade track jacket",
+    "Fashion Fade joggers"
+   ],
+   "colors": [
+    {
+     "name": "Orange",
+     "hex": "#ff6a13",
+     "front": "p/fade-orange-f.webp",
+     "back": "p/fade-orange-b.webp",
+     "model": {
+      "front": "p/model-fade.webp",
+      "back": "p/model-fade-b.webp"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7b5a42",
+     "front": "p/fade-brown-f.webp",
+     "back": "p/fade-brown-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 1
+  },
+  {
+   "id": "panel",
+   "name": "Panel Half-Zip Tracksuit",
+   "cat": "sets",
+   "price": 95000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Half-zip top with raglan panels",
+    "\"Fashion fade, style is eternal\" across the back yoke",
+    "Matching striped pants, full set"
+   ],
+   "parts": [
+    "Panel half-zip top",
+    "Panel striped pants"
+   ],
+   "colors": [
+    {
+     "name": "Orange",
+     "hex": "#ff6a13",
+     "front": "p/panel-orange-f.webp",
+     "back": "p/panel-orange-b.webp",
+     "model": null
+    },
+    {
+     "name": "Blue",
+     "hex": "#141a7a",
+     "front": "p/panel-blue-f.webp",
+     "back": "p/panel-blue-b.webp",
+     "model": null
+    },
+    {
+     "name": "Grey",
+     "hex": "#5c5d60",
+     "front": "p/panel-grey-f.webp",
+     "back": "p/panel-grey-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 2
+  },
+  {
+   "id": "classic",
+   "name": "Classic Tracksuit",
+   "cat": "sets",
+   "price": 75000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Zip track jacket with contrast collar and cuffs",
+    "Relaxed joggers with Bk Luxury leg badge",
+    "Full set: jacket and joggers"
+   ],
+   "parts": [
+    "Classic zip track jacket",
+    "Classic joggers"
+   ],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/classic-black-f.webp",
+     "back": "p/classic-black-side.webp",
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/classic-white-f.webp",
+     "back": "p/classic-white-side.webp",
+     "model": null
+    },
+    {
+     "name": "Orange",
+     "hex": "#ff6a13",
+     "front": "p/classic-orange-f.webp",
+     "back": "p/classic-orange-side.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 3
+  },
+  {
+   "id": "wavejk",
+   "name": "Wave Track Jacket",
+   "cat": "jackets",
+   "price": 60000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "The Wave Tracksuit jacket on its own",
+    "Stand collar, full zip, silver zip pockets",
+    "Shown with the Wave track pants (sold in the set)"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/wave-black-f.webp",
+     "back": null,
+     "model": {
+      "front": "p/model-wave.webp",
+      "back": null
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/wave-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 4
+  },
+  {
+   "id": "racer",
+   "name": "Racer Long Sleeve",
+   "cat": "tops",
+   "price": 55000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Moto-style panelled jersey",
+    "Four-point star on the back",
+    "Flower BK badge on both cuffs"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Yellow",
+     "hex": "#ffd400",
+     "front": "p/racer-long-f.webp",
+     "back": "p/racer-long-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 5
+  },
+  {
+   "id": "racercrop",
+   "name": "Racer Crop Top",
+   "cat": "tops",
+   "price": 50000,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "details": [
+    "Cropped, fitted version of the Racer",
+    "Star back print, BK chest badge"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Yellow",
+     "hex": "#ffd400",
+     "front": "p/racer-crop-f.webp",
+     "back": "p/racer-crop-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 6
+  },
+  {
+   "id": "world",
+   "name": "Worldwide Long Sleeve",
+   "cat": "tops",
+   "price": 45000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Bk_LUXURY WORLDWIDE chest print",
+    "Baroque scroll prints on both sleeves",
+    "\"Fashion fade, style is eternal\" at the back hem"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/worldwide-black-f.webp",
+     "back": "p/worldwide-black-b.webp",
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/worldwide-white-f.webp",
+     "back": "p/worldwide-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 7
+  },
+  {
+   "id": "usa",
+   "name": "USA Hands Tee",
+   "cat": "tops",
+   "price": 45000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Heavyweight boxy tee, full front graphic",
+    "\"Fashion fade, style is eternal\" on the back",
+    "Shown with the Bk_luxury shorts (sold separately)"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/set-usa-black-f.webp",
+     "back": "p/set-usa-black-b.webp",
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/set-usa-white-f.webp",
+     "back": "p/set-usa-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 8
+  },
+  {
+   "id": "angel",
+   "name": "Hush Angel Tee",
+   "cat": "tops",
+   "price": 45000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Cherub graphic with script logo",
+    "Shown with the Bk_luxury shorts (sold separately)"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/set-angel-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/set-angel-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 9
+  },
+  {
+   "id": "girl",
+   "name": "Glasses Girl Tee",
+   "cat": "tops",
+   "price": 45000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Portrait graphic with script logo",
+    "Shown with the Bk_luxury shorts (sold separately)"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/set-girl-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 10
+  },
+  {
+   "id": "masked",
+   "name": "Masked Tee",
+   "cat": "tops",
+   "price": 42000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Oversized back-and-side masked portrait",
+    "BK Luxury mark with the \"Don't let anyone take you back\" text"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/masked-tee-black-f.webp",
+     "back": "p/masked-tee-black-b.webp",
+     "model": {
+      "front": "p/model-masked.webp",
+      "back": "p/model-masked-b.webp"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/masked-tee-white-f.webp",
+     "back": "p/masked-tee-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 11
+  },
+  {
+   "id": "eyez",
+   "name": "All Eyez On Me Tee",
+   "cat": "tops",
+   "price": 40000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "All-over pink collage print on the front",
+    "Quote printed across the upper back"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/eyez-tee-black-f.webp",
+     "back": "p/eyez-tee-black-b.webp",
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/eyez-tee-white-f.webp",
+     "back": "p/eyez-tee-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 12
+  },
+  {
+   "id": "vision",
+   "name": "Vision Tee",
+   "cat": "tops",
+   "price": 40000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Purple Vision eye graphic",
+    "\"Behind every successful fortune there is crime\" on the back"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/vision-tee-black-f.webp",
+     "back": "p/vision-tee-black-b.webp",
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/vision-tee-white-f.webp",
+     "back": "p/vision-tee-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 13
+  },
+  {
+   "id": "joker",
+   "name": "Big Koshieunti Tee",
+   "cat": "tops",
+   "price": 35000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Magazine-cover front print",
+    "Small label print on the back",
+    "Picture shows front and back"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/joker-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Yellow",
+     "hex": "#ffd400",
+     "front": "p/joker-yellow-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/joker-white-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Royal",
+     "hex": "#1238ff",
+     "front": "p/joker-blue-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 14
+  },
+  {
+   "id": "smoke",
+   "name": "Fashion Fade Smoke Tee",
+   "cat": "tops",
+   "price": 35000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Smoke graphic on the chest",
+    "Circle \"Fashion fade, style is eternal\" back print",
+    "Picture shows front and back"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/smoke-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Yellow",
+     "hex": "#ffd400",
+     "front": "p/smoke-yellow-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/smoke-white-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Royal",
+     "hex": "#1238ff",
+     "front": "p/smoke-blue-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 15
+  },
+  {
+   "id": "humor",
+   "name": "Humor Tee",
+   "cat": "tops",
+   "price": 35000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Koshieunti hazard-tape graphic",
+    "Full \"Humor is a big part of my style\" text back",
+    "Picture shows front and back"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/humor-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Yellow",
+     "hex": "#ffd400",
+     "front": "p/humor-yellow-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/humor-white-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Royal",
+     "hex": "#1238ff",
+     "front": "p/humor-blue-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 16
+  },
+  {
+   "id": "tank",
+   "name": "Script Tank",
+   "cat": "tops",
+   "price": 30000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Sleeveless boxy tank",
+    "Vertical Bk Luxury script down the side",
+    "Flower BK chest mark"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/tank-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/tank-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 17
+  },
+  {
+   "id": "shorts",
+   "name": "Bk_luxury Shorts",
+   "cat": "bottoms",
+   "price": 30000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Drawstring jersey shorts",
+    "Gothic Bk_luxury and EST 19 prints on the legs",
+    "Pairs with every graphic tee"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/shorts-black-f.webp",
+     "back": "p/shorts-black-b.webp",
+     "model": {
+      "front": "p/model-masked.webp",
+      "back": "p/model-masked-b.webp"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/shorts-white-f.webp",
+     "back": "p/shorts-white-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 18
+  },
+  {
+   "id": "script",
+   "name": "Script Wide Trousers",
+   "cat": "bottoms",
+   "price": 40000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "Wide-leg trousers with contrast waistband",
+    "Bk Luxury script down the leg"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/script-pants-white-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/script-pants-black-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 19
+  },
+  {
+   "id": "capbk",
+   "name": "BK Luxury Trucker",
+   "cat": "caps",
+   "price": 35000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "Foam-front mesh trucker",
+    "Gothic BK LUXURY front print",
+    "Snapback, one size"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-bk-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 20
+  },
+  {
+   "id": "trust",
+   "name": "Trust Issue Trucker",
+   "cat": "caps",
+   "price": 30000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "Trust Issue front print with red T",
+    "Snapback, one size"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/cap-trust-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-trust-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 21
+  },
+  {
+   "id": "mask",
+   "name": "Masked Rider Trucker",
+   "cat": "caps",
+   "price": 28000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "Masked helmet graphic",
+    "\"Fashion fade, style is eternal\" under the print"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-helmet-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 22
+  },
+  {
+   "id": "crazy",
+   "name": "Crazy Trucker",
+   "cat": "caps",
+   "price": 22000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "Yellow drip Crazy graffiti print",
+    "Snapback, one size"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/cap-crazy-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-crazy-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 23
+  },
+  {
+   "id": "genz",
+   "name": "Gen Z Trucker",
+   "cat": "caps",
+   "price": 18000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "GEN Z brush lettering, red Z",
+    "Snapback, one size"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/cap-genz-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-genz-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 24
+  },
+  {
+   "id": "bubble",
+   "name": "Bubble Logo Trucker",
+   "cat": "caps",
+   "price": 15000,
+   "sizes": [
+    "One size"
+   ],
+   "details": [
+    "Bubble-letter Bk Luxury logo",
+    "Snapback, one size"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#111",
+     "front": "p/cap-lips-black-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White",
+     "hex": "#fafafa",
+     "front": "p/cap-lips-white-f.webp",
+     "back": null,
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "sort": 25
+  }
+ ]
+}
