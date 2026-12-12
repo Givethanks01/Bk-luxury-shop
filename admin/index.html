@@ -115,8 +115,14 @@ dialog::backdrop{background:rgba(10,10,10,.45)}
 .pic .box span{font-size:22px;color:#b5b3ab}
 .pic .x{position:absolute;right:4px;top:4px;background:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .code{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.08em;background:#f5f4f0;border-radius:12px;padding:14px;text-align:center;user-select:all}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;transition:transform .3s,visibility .3s;z-index:100;visibility:hidden}
-.toast.show{transform:translate(-50%,0);visibility:visible}
+.island{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:200;height:36px;width:110px;max-width:calc(100vw - 20px);border-radius:22px;background:#000;color:#fff;transform:translate(-50%,-140%) scale(.7);opacity:0;visibility:hidden;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .25s,width .5s cubic-bezier(.3,1.35,.45,1),height .5s cubic-bezier(.3,1.35,.45,1),border-radius .5s,visibility 0s .5s}
+.island.pop{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;transition-delay:0s}
+.island.big{width:var(--iw,280px);height:52px;border-radius:27px}
+.island .in{display:flex;align-items:center;gap:11px;height:100%;padding:0 18px 0 9px;white-space:nowrap;opacity:0;filter:blur(6px);transition:opacity .2s,filter .25s}
+.island.big .in{opacity:1;filter:none;transition-delay:.14s}
+.island .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ic,#30d158);color:#000}
+.island b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.island .sp{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(0,0,0,.25);border-top-color:#000;animation:isp .8s linear infinite}@keyframes isp{to{transform:rotate(1turn)}}
 .hint{font-size:13px;color:var(--mute);margin:0}
 .camlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .camc{background:#fff;border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start}.camc.off{opacity:.6}
@@ -167,7 +173,7 @@ dialog::backdrop{background:rgba(10,10,10,.45)}
   <main id="main"></main>
 </div>
 <dialog id="dlg"></dialog>
-<div class="toast" id="toast" role="status"></div>
+<div class="island" id="toast" role="status" aria-live="polite"><div class="in"><span class="ic" aria-hidden="true"></span><b></b></div></div>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -181,7 +187,14 @@ async function api(method,path,body){
   const j=await r.json().catch(()=>({}));
   if(r.status===401&&!path.startsWith('auth/')){showLogin();throw new Error('Please sign in again.')}
   if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
-let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2600)};
+/* Dynamic Island notices */
+const IKIND=[[/…$/,'<i class="sp"></i>','#ff6a13'],[/fail|error|wrong|invalid|could not|not |denied|too /i,'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 20h20zm-1 6h2v6h-2zm0 8h2v2h-2z"/></svg>','#ffb020'],[/deleted|removed/i,'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>','#ff453a'],[/./,'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>','#30d158']];
+let tT,tT2;const toast=m=>{const t=$('#toast'),k=IKIND.find(x=>x[0].test(m)),inn=t.querySelector('.in');
+  t.style.setProperty('--ic',k[2]);t.querySelector('.ic').innerHTML=k[1];t.querySelector('b').textContent=m;
+  inn.style.position='absolute';inn.style.width='max-content';const w=Math.ceil(inn.scrollWidth)+2;inn.style.position='';inn.style.width='';
+  t.style.setProperty('--iw',Math.min(Math.max(w,170),innerWidth-20)+'px');clearTimeout(tT);clearTimeout(tT2);
+  const grow=()=>{t.classList.add('big');tT=setTimeout(()=>{t.classList.remove('big');tT2=setTimeout(()=>t.classList.remove('pop'),420)},/…$/.test(m)?8000:2800)};
+  if(t.classList.contains('pop')){t.classList.remove('big');tT2=setTimeout(grow,180)}else{t.classList.add('pop');tT2=setTimeout(grow,160)}};
 const copy=(t,m='Copied')=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Copy failed'));
 const waLink=(phone,text)=>{let d=String(phone||'').replace(/\D/g,'');if(d.startsWith('0'))d='234'+d.slice(1);return d?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
 const dlg=$('#dlg');
