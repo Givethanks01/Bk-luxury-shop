@@ -345,7 +345,10 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
   --gb:1px solid rgba(255,255,255,.12);
   --gs:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 1px rgba(255,255,255,.03),0 10px 34px rgba(0,0,0,.5)}
 :root[data-theme=dark]{--sheet:rgba(15,14,13,.96)}
-:root[data-theme=dark] .card .ph{background:radial-gradient(70% 60% at 50% 48%,rgba(255,255,255,.13),rgba(255,255,255,.03) 72%)}
+:root[data-theme=dark] .card .ph{background:radial-gradient(75% 65% at 50% 50%,#4a4540,#2a2724 60%,#1d1b19)}
+:root[data-theme=dark] .more button img,:root[data-theme=dark] .res img,:root[data-theme=dark] .trk-items img{background:#3a3632}
+:root[data-theme=dark] .view.glass{background:radial-gradient(60% 55% at 50% 52%,rgba(255,255,255,.2),rgba(255,255,255,.04) 70%),linear-gradient(150deg,rgba(34,31,28,.9),rgba(20,18,16,.86))}
+:root[data-theme=dark] .stage{background:radial-gradient(45% 50% at 55% 55%,#3a332d,transparent 70%),radial-gradient(120% 80% at 50% 110%,var(--bg2),transparent 60%),var(--bg)}
 :root[data-theme=dark] .bgword{color:rgba(255,255,255,.05);text-shadow:none}
 :root[data-theme=dark] .glow{opacity:.2}
 :root[data-theme=dark] .tease{--tz:#ff9a5a}
@@ -356,6 +359,7 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
 :root[data-theme=dark] .face img,:root[data-theme=dark] .card .ph img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
 :root[data-theme=dark] .hero img{filter:drop-shadow(0 30px 24px rgba(0,0,0,.6))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root[data-theme=dark] .glass{background:rgba(28,26,24,.94)}}
+html.theming,html.theming body>:not(#toast),html.theming body>:not(#toast) *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 /* the invoice stays white paper in both themes */
 .inv{--ink:#0b0b0b;--mute:#5f5f5b;--on:#fff;--wh:255 255 255;--wk:1;--bk:0 0 0;--field:#fff;--tile:#f2f2ef;--line:#ccc;color:var(--ink)}
 </style>
@@ -468,6 +472,8 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
 (async()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* picture version: bump when product cut-outs are re-made so browsers fetch the new ones */
+const PV='2',pv=u=>u&&/^p\//.test(u)?u+'?v='+PV:u;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -492,7 +498,7 @@ const memberPrice=n=>Math.round(n*(100-MEM.discount)/100/100)*100;
 let P,byId,catName,CATS;
 function loadProducts(list){
   P=list.map(x=>({id:x.id,n:x.name,cat:x.cat,p:x.price,mp:x.member_price||null,s:x.sizes||[],d:x.details||[],parts:x.parts||[],locked:!!x.locked,mo:!!x.members_only,early:x.early_until||null,so:!!x.sold_out,bd:x.badge||'',
-    cols:x.colors.map(c=>({n:c.name,hex:c.hex,f:c.front,b:c.back||null,m:c.model?{f:c.model.front,b:c.model.back||null}:null}))}));
+    cols:x.colors.map(c=>({n:c.name,hex:c.hex,f:pv(c.front),b:pv(c.back)||null,m:c.model?{f:c.model.front,b:c.model.back||null}:null}))}));
   byId=Object.fromEntries(P.map(p=>[p.id,p]))}
 loadProducts(D.products);
 CATS=[['all','All'],...D.categories];catName=Object.fromEntries(CATS);
@@ -796,7 +802,7 @@ function setCur(c){cur=c;try{localStorage.setItem('bk-cur',c)}catch(e){}$$('[dat
 $$('[data-c]').forEach(b=>b.onclick=()=>setCur(b.dataset.c));
 /* theme: follows the phone until the customer picks one */
 const mq=matchMedia('(prefers-color-scheme: dark)');
-function setTheme(d,save){document.documentElement.dataset.theme=d;$('meta[name=theme-color]').content=d==='dark'?'#0f0e0d':'#e9e7e3';if(save)try{save==='auto'?localStorage.removeItem('bk-theme'):localStorage.setItem('bk-theme',d)}catch(e){}markTheme()}
+function setTheme(d,save){const H=document.documentElement;if(save&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('theming');clearTimeout(setTheme.t);setTheme.t=setTimeout(()=>H.classList.remove('theming'),600)}H.dataset.theme=d;$('meta[name=theme-color]').content=d==='dark'?'#0f0e0d':'#e9e7e3';if(save)try{save==='auto'?localStorage.removeItem('bk-theme'):localStorage.setItem('bk-theme',d)}catch(e){}markTheme()}
 function markTheme(){let t;try{t=localStorage.getItem('bk-theme')}catch(e){}$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===(t||'auto')))}
 setTheme(document.documentElement.dataset.theme||'light');
 mq.addEventListener?.('change',e=>{let t;try{t=localStorage.getItem('bk-theme')}catch(x){}if(!t)setTheme(e.matches?'dark':'light')});
