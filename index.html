@@ -107,7 +107,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .more button{border-radius:16px;padding:8px;text-align:left;font-size:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
 .more img{aspect-ratio:1;object-fit:contain;width:100%;margin-bottom:4px}
 .card-in{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}.card .ph{width:100%}
-.card .ph img.mdlimg{inset:4% 10% 0;max-height:96%;object-position:bottom}
+.card .ph img.mdlimg{left:6%;top:4%;width:88%;height:96%;object-position:bottom}
 .card .ph .mdl.so{left:auto;right:10px;background:var(--ink);color:#fff}
 .card.locked .ph img{filter:blur(9px) saturate(.6);opacity:.75;transform:scale(.92)}
 .card.locked .lk{position:absolute;inset:auto 12px 12px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px;background:rgba(11,11,11,.86);color:#fff;font-size:13px;font-weight:600}
@@ -164,6 +164,15 @@ html:not(.ready) #grid{min-height:60vh}
 .camp .txt{position:relative;z-index:2;padding-bottom:clamp(48px,7vw,110px)}
 .camp .crew{position:relative;z-index:1}
 .camp .crew img{width:100%;animation:bob 7s ease-in-out infinite}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:stretch;align-content:end;padding-bottom:clamp(48px,7vw,110px)}
+.mosaic figure{margin:0;border-radius:22px;overflow:hidden;position:relative;background:#222}
+.camp .mosaic img{width:100%;height:100%;object-fit:cover;display:block;animation:none;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic .m1{grid-column:1/-1;aspect-ratio:16/10}.mosaic .m1 img{object-position:50% 40%}
+.mosaic .m2{grid-column:2;grid-row:2/span 2}.mosaic .m2 img{object-position:50% 25%}
+.mosaic .m3,.mosaic .m4{aspect-ratio:4/3}
+.ctag{position:absolute;left:10px;bottom:10px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:#fff;--glass:linear-gradient(150deg,rgba(0,0,0,.45),rgba(0,0,0,.25));border-color:rgba(255,255,255,.35)}
+.ctag:empty{display:none}
 .camp .gtag{position:absolute;z-index:3;border-radius:18px;padding:10px 14px;font-size:13px;color:var(--ink)}
 .camp .glass{--glass:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border-color:rgba(255,255,255,.35);color:#fff}
 .onm{display:flex;gap:14px;align-items:center;border-radius:22px;padding:10px;max-width:420px;text-align:left;width:100%}
@@ -172,6 +181,33 @@ html:not(.ready) #grid{min-height:60vh}
 .onm span{font-size:13px;opacity:.8}
 /* shop */
 .band{padding:clamp(44px,6vw,90px) max(3vw,16px)}
+.cam{padding-top:0}.camhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.camhead .gbtn{text-decoration:none;color:var(--ink);margin-bottom:22px}
+.camgrid{columns:4 220px;column-gap:12px}
+.camgrid figure{break-inside:avoid;margin:0 0 12px;border-radius:22px;overflow:hidden;position:relative;background:#eee}
+.camgrid figure button.ph{display:block;width:100%;padding:0}
+.camgrid img{width:100%;display:block;transition:transform .6s}.camgrid figure:hover img{transform:scale(1.03)}
+.camgrid figcaption{padding:10px 14px 14px;font-size:13px;display:grid;gap:4px;background:rgba(255,255,255,.75)}
+.camgrid figcaption b{font-size:14px}.camgrid .wear{justify-self:start;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.camgrid .empty{break-inside:avoid;border-radius:22px;padding:22px;min-height:220px;display:grid;align-content:end;gap:8px;background:linear-gradient(160deg,#1a1714,#33261c);color:#fff}
+.camgrid .empty b{font-family:Michroma,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
+.camgrid .empty a{color:#fff;font-weight:600}
+.cambox{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
+.cambox::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+.cambox img{display:block;max-width:100%;max-height:80vh;border-radius:20px;margin:auto}
+.cambox p{color:#fff;text-align:center;margin:10px 0 0;font-size:14px}.cambox .close{position:absolute;top:-52px;right:0}
+/* order tracking */
+.trk-steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:0}
+.trk-steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;position:relative;padding-bottom:16px}
+.trk-steps li:before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:rgba(0,0,0,.12)}
+.trk-steps li:last-child:before{display:none}.trk-steps li.t-done:before{background:var(--ink)}
+.trk-steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:rgba(255,255,255,.7);border:2px solid rgba(0,0,0,.15)}
+.trk-steps li.t-done i{background:var(--ink);color:#fff;border-color:var(--ink)}.trk-steps li.t-now i{background:var(--acc);border-color:var(--acc);color:#000}
+.trk-steps b{display:block;font-size:14px;font-family:Archivo,sans-serif;text-transform:none;letter-spacing:0}.trk-steps small{color:var(--mute);font-size:12px}
+.trk-note{background:rgba(255,212,0,.28);border-radius:14px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.trk-items{display:grid;gap:8px;margin:10px 0 14px}.trk-items div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;font-size:13px}
+.trk-items img{width:44px;height:44px;object-fit:contain;background:rgba(255,255,255,.7);border-radius:10px}
+.trk-actions{display:grid;gap:8px}.trk-actions a{text-decoration:none}
 .band h2{font-family:Michroma,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,4vw,48px);line-height:1.05;margin:0 0 8px}
 .lede{color:var(--mute);margin:0 0 22px;max-width:60ch}
 .shopwrap{position:relative}
@@ -184,10 +220,10 @@ html:not(.ready) #grid{min-height:60vh}
 .grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,44vw),1fr));gap:clamp(10px,1.6vw,22px)}
 .card{text-align:left;display:flex;flex-direction:column;gap:10px}
 .card .ph{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;display:grid;place-items:center;padding:10%}
-.card .ph img{max-height:100%;object-fit:contain;transition:opacity .35s,transform .5s;filter:drop-shadow(0 12px 10px rgba(0,0,0,.12))}
-.card .ph img.bk{position:absolute;inset:10%;margin:auto;opacity:0}
+.card .ph img{position:absolute;left:10%;top:9%;width:80%;height:82%;object-fit:contain;transition:opacity .35s,transform .5s;filter:drop-shadow(0 12px 10px rgba(0,0,0,.12))}
+.card .ph img.bk{opacity:0}
 .card:hover .ph img.fr{opacity:0}.card:hover .ph img.bk{opacity:1}.card:hover .ph img.only{transform:scale(1.05) translateY(-4px)}
-.card .tg{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px}
+.card .tg.nw{background:var(--acc);color:#000;border-color:transparent}.card .tg{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px}
 .card .ph .mdl{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--acc);color:#000}
 .card .nm{font-weight:600;font-size:15px;line-height:1.25}
 .card .row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
@@ -256,7 +292,7 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));z-index:90;transform:translate(-50%,240%);visibility:hidden;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;transition:transform .35s;white-space:nowrap}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.9)}}
-@media(max-width:1240px){.top nav{display:none}.top{grid-template-columns:auto 1fr}.end{grid-column:2}}
+@media(max-width:1420px){.top nav{display:none}.top{grid-template-columns:auto 1fr}.end{grid-column:2}}
 @media(max-width:820px){
   .sheet{grid-template-columns:1fr;grid-template-rows:min(56svh,520px) auto;overflow:auto;gap:12px}
   .side2{overflow:visible}
@@ -274,7 +310,7 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
 <body>
 <header class="top glass" id="top">
   <a class="logo" href="#home">Bk_LUXURY</a>
-  <nav aria-label="Shop sections"><a href="#shop" data-go="all">Shop all</a><a href="#shop" data-go="sets">Tracksuits</a><a href="#shop" data-go="tops">Tops</a><a href="#shop" data-go="caps">Caps</a><a href="#crew">The crew</a></nav>
+  <nav aria-label="Shop sections"><a href="#shop" data-go="jerseys">Jerseys</a><a href="#shop" data-go="sets">Tracksuits</a><a href="#crew">The crew</a><a href="#cam">Customer’s Cam</a><a href="#track" class="trk">Track order</a></nav>
   <div class="end">
     <div class="cur" role="group" aria-label="Currency"><button data-c="NGN" aria-pressed="true" aria-label="Naira">₦</button><button data-c="USD" aria-pressed="false" aria-label="Dollars">$</button><button data-c="EUR" aria-pressed="false" aria-label="Euros">€</button></div>
     <button class="gbtn glass ic curc" id="curCycle" aria-label="Change currency">₦</button>
@@ -301,10 +337,15 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
   <div class="glow" style="right:-80px;top:-140px;background:#ffd400;opacity:.25"></div>
   <div class="txt">
     <h2>The Bk crew,<br>Lagos to worldwide</h2>
-    <p>Black, white and Bk orange: the three colours the whole drop is built on. Three looks on real models, front and back. Tap one to try it on.</p>
+    <p>Real people, real fits: the crew in the new Bk-Luxury jersey. Below, three looks on models, front and back. Tap one to try it on.</p>
     <div class="looks" id="looks"></div>
   </div>
-  <div class="crew"><img src="p/model-crew.webp" alt="Four models in black, white and orange, the colours of the drop" loading="lazy"></div>
+  <div class="crew mosaic">
+    <figure class="m1"><img src="p/crew-bag.webp" alt="The Bk crew in green and red Bk-Luxury jerseys around a punch bag, a Bk-Luxury shopping bag behind them" loading="lazy"><button class="ctag glass" data-open="jersey:0"></button></figure>
+    <figure class="m2"><img src="p/crew-red.webp" alt="A model in the red Bk-Luxury jersey holding a basketball" loading="lazy"><button class="ctag glass" data-open="jersey:1"></button></figure>
+    <figure class="m3"><img src="p/crew-duo.webp" alt="Two of the crew in the green and red jerseys next to the orange Bk-Luxury bag" loading="lazy"></figure>
+    <figure class="m4"><img src="p/crew-detail.webp" alt="Close up of the red jersey and a Property of Bk-Luxury belt buckle" loading="lazy"></figure>
+  </div>
 </section>
 
 <section class="band shopwrap" id="shop">
@@ -315,6 +356,12 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
   <div class="tabs glass" id="tabs" role="group" aria-label="Filter"></div>
   <div class="grid" id="grid"></div>
 </section>
+
+<section class="band cam" id="cam">
+  <div class="camhead"><div><h2>Customer’s Cam</h2><p class="lede">Real fits from real customers. Sent to us on WhatsApp, posted here. Tag us or send yours.</p></div><a class="gbtn glass" id="camSend" target="_blank" rel="noopener" hidden>📸 Send us your fit</a></div>
+  <div class="camgrid" id="camGrid"></div>
+</section>
+<dialog class="cambox" id="camBox"><button class="gbtn glass close" id="camClose">Close ✕</button><img id="camImg" alt=""><p id="camCap"></p></dialog>
 
 <section class="band" style="padding-top:0">
   <div class="duo">
@@ -330,7 +377,7 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
   <div class="tl">Fashion fade, style is eternal. Est. 19</div>
   <div style="font-size:13px;opacity:.6">© <span id="yr"></span> Bk_Luxury Worldwide. All designs are the property of Bk_Luxury.</div>
   <div class="cols">
-    <div><a href="#shop" data-go="sets">Tracksuits</a><a href="#shop" data-go="tops">Tops</a><a href="#shop" data-go="jackets">Jackets</a><a href="#shop" data-go="caps">Caps</a><a href="#shop" data-go="bottoms">Shorts &amp; bottoms</a></div>
+    <div><a href="#shop" data-go="jerseys">Jerseys</a><a href="#shop" data-go="sets">Tracksuits</a><a href="#shop" data-go="tops">Tops</a><a href="#shop" data-go="jackets">Jackets</a><a href="#shop" data-go="caps">Caps</a><a href="#shop" data-go="bottoms">Shorts &amp; bottoms</a></div>
     <div id="contact"></div>
   </div>
 </footer>
@@ -354,6 +401,7 @@ footer .cols div{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{text-decorati
 <div class="srch glass" id="srch" role="dialog" aria-label="Search the drop"><div class="bar"><input id="q" type="search" placeholder="Search tracksuits, tees, caps…" autocomplete="off" aria-label="Search"><button class="gbtn glass" id="closeSrch">Close</button></div><div class="res" id="res"></div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer glass" id="bagD" aria-label="Your bag"><button class="gbtn glass close" id="closeBag">Close ✕</button><div class="inv" id="rcpt"></div></aside>
+<aside class="drawer glass memd" id="trkD" aria-label="Track your order"><button class="gbtn glass close" id="closeTrk">Close ✕</button><div id="trkBody"></div></aside>
 <aside class="drawer glass memd" id="memD" aria-label="Top Members"><button class="gbtn glass close" id="closeMem">Close ✕</button><div id="memBody"></div></aside>
 <div class="toast glass" id="toast" role="status"></div>
 
@@ -384,7 +432,7 @@ const memberPrice=n=>Math.round(n*(100-MEM.discount)/100/100)*100;
 // products in the shape the page uses: n name, p price, mp member price, cols with f/b/m pictures
 let P,byId,catName,CATS;
 function loadProducts(list){
-  P=list.map(x=>({id:x.id,n:x.name,cat:x.cat,p:x.price,mp:x.member_price||null,s:x.sizes||[],d:x.details||[],parts:x.parts||[],locked:!!x.locked,mo:!!x.members_only,early:x.early_until||null,so:!!x.sold_out,
+  P=list.map(x=>({id:x.id,n:x.name,cat:x.cat,p:x.price,mp:x.member_price||null,s:x.sizes||[],d:x.details||[],parts:x.parts||[],locked:!!x.locked,mo:!!x.members_only,early:x.early_until||null,so:!!x.sold_out,bd:x.badge||'',
     cols:x.colors.map(c=>({n:c.name,hex:c.hex,f:c.front,b:c.back||null,m:c.model?{f:c.model.front,b:c.model.back||null}:null}))}));
   byId=Object.fromEntries(P.map(p=>[p.id,p]))}
 loadProducts(D.products);
@@ -464,7 +512,7 @@ function renderGrid(){
     if(p.locked)return`<article class="card locked"><button class="card-in" data-lock="${p.id}"><div class="ph glass"><span class="tg glass">★ Top Members</span><img class="only" src="${v.f}" alt="" loading="lazy" decoding="async"><span class="lk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${p.early?'Early access':'Members only'}</span></div>
       <div class="nm">${esc(p.n)}</div><div class="row"><span>Unlock with Top Members</span></div><div class="sub">${p.early?'Opens to everyone '+new Date(p.early).toLocaleDateString():'By invite or membership'}</div></button></article>`;
     const hov=v.m?v.m.f:v.b;
-    return`<article class="card"><button class="heart glass" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Save ${esc(p.n)}">${heart}</button><button class="card-in" data-id="${p.id}"><div class="ph glass"><span class="tg glass">${p.mo?'★ Members':esc(catName[p.cat])}</span>${v.m?'<span class="mdl">On model</span>':''}${p.so?'<span class="mdl so">Sold out</span>':''}<img class="${hov?'fr':'only'}" src="${v.f}" alt="${esc(p.n)}" loading="lazy" decoding="async">${hov?`<img class="bk${v.m?' mdlimg':''}" src="${hov}" alt="" loading="lazy" decoding="async">`:''}</div>
+    return`<article class="card"><button class="heart glass" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Save ${esc(p.n)}">${heart}</button><button class="card-in" data-id="${p.id}"><div class="ph glass"><span class="tg glass${p.bd&&!p.mo?' nw':''}">${p.mo?'★ Members':p.bd?'✦ '+esc(p.bd):esc(catName[p.cat])}</span>${v.m?'<span class="mdl">On model</span>':''}${p.so?'<span class="mdl so">Sold out</span>':''}<img class="${hov?'fr':'only'}" src="${v.f}" alt="${esc(p.n)}" loading="lazy" decoding="async">${hov?`<img class="bk${v.m?' mdlimg':''}" src="${hov}" alt="" loading="lazy" decoding="async">`:''}</div>
     <div class="nm">${esc(p.n)}</div><div class="row">${priceHtml(p)}<span class="dots">${p.cols.map(c=>`<i style="background:${c.hex}" title="${esc(c.n)}"></i>`).join('')}</span></div><div class="sub">${esc(alt(price(p)))}</div></button></article>`}).join('')||`<p class="sub">${cat==='saved'?'Nothing saved yet. Tap the heart on any piece.':'Nothing here yet.'}</p>`}
 const setCat=k=>{cat=k;renderTabs();renderGrid()};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)setCat(b.dataset.cat)});
@@ -540,7 +588,7 @@ function renderBag(){$('#bagN').textContent=bag.reduce((s,b)=>s+b.q,0);
   $('#rcpt').innerHTML=`<div class="brand">Bk_LUXURY</div><div class="meta">Worldwide · Your bag<br>${d.toLocaleDateString()}</div><hr class="s">`+
    (bag.length?bag.map((b,i)=>{const p=byId[b.id],v=p.cols[b.c];return`<div class="li"><img src="${v.f}" alt=""><div><b>${esc(p.n)}</b>${esc(v.n)} · ${esc(b.s)}<div class="qty" style="margin-top:4px"><button data-dq="${i}" data-d="-1" aria-label="One less">−</button>${b.q}<button data-dq="${i}" data-d="1" aria-label="One more">+</button></div></div><span>${fmt(price(p)*b.q)}</span></div>`}).join('')+
    `<hr><div class="sm"><span>Subtotal</span><span>${fmt(sum+off)}</span></div>${off?`<div class="sm"><span>Top Member −${MEM.discount}%</span><span>−${fmt(off)}</span></div>`:''}<div class="sm"><span>Delivery</span><span>At checkout</span></div><hr><div class="tot"><span>Total</span><span>${fmt(sum)}</span></div><div class="alt">${esc(alt(sum))}</div><button class="cta" id="checkout">Checkout <span>⟶</span></button>`
-   :`<p class="empty">Your bag is empty. Open a piece and add it from its invoice.</p>`)+`${bars(7)}<div class="thx">Fashion fade, style is eternal.</div>`}
+   :`<p class="empty">Your bag is empty. Open a piece and add it from its invoice.</p>${LIVE?'<button class="ghost" data-track="">Track an order</button>':''}`)+`${bars(7)}<div class="thx">Fashion fade, style is eternal.</div>`}
 $('#rcpt').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(b){const it=bag[+b.dataset.dq];it.q+=+b.dataset.d;if(it.q<1)bag.splice(+b.dataset.dq,1);save()}
   if(e.target.closest('#checkout'))showForm();
   if(e.target.closest('#backBag'))renderBag();
@@ -585,7 +633,7 @@ function showForm(){const v=k=>esc(cust[k]||(ME?{name:ME.name,phone:ME.phone,ema
     catch(err){if(w)w.close();$('#coErr').textContent=err.message;btn.disabled=false;btn.innerHTML=lbl}};
   $('#rcpt').scrollTop=0}
 function orderText(o){const c=o.customer,where=[c.addr,c.city,c.state,c.country].filter(Boolean).join(', ');
-  return`Hi Bk_Luxury, I want to pay for my order ${o.number}.\n\n${o.items.map(l=>`${l.qty} × ${l.name} (${l.color}, ${l.size}) ${fmt(l.unit*l.qty,'NGN')}`).join('\n')}\n\nTotal: ${fmt(o.total,'NGN')}${o.delivery===null?' + delivery (to confirm)':''}\nPayment: ${o.pay_status==='paid'?'paid':'please send me your account details'}\n\n${c.name}\n${c.phone}${c.email?'\n'+c.email:''}\n${where}${c.note?'\nNote: '+c.note:''}`}
+  return`Hi Bk_Luxury, I want to pay for my order ${o.number}.\n\n${o.items.map(l=>`${l.qty} × ${l.name} (${l.color}, ${l.size}) ${fmt(l.unit*l.qty,'NGN')}`).join('\n')}\n\nTotal: ${fmt(o.total,'NGN')}${o.delivery===null?' + delivery (to confirm)':''}\nPayment: ${o.pay_status==='paid'?'paid':'please send me your account details'}\n\n${c.name}\n${c.phone}${c.email?'\n'+c.email:''}\n${where}${c.note?'\nNote: '+c.note:''}${LIVE?`\n\nTrack it: ${location.origin}${location.pathname}#track-${o.number}`:''}`}
 function showOrder(o,justSent){const c=o.customer,text=orderText(o),paid=o.pay_status==='paid';
   const act=!paid&&WA?`<a class="cta wa" href="${waLink(text)}" target="_blank" rel="noopener">${WAI}${justSent?'Open WhatsApp again':'Pay on WhatsApp'} <span>⟶</span></a>`:!paid&&STORE.email?`<a class="cta" href="mailto:${esc(STORE.email)}?subject=${encodeURIComponent('Order '+o.number)}&body=${encodeURIComponent(text)}">Email this order <span>⟶</span></a>`:'';
   $('#rcpt').innerHTML=`<div class="brand">Bk_LUXURY</div><div class="meta">Order ${esc(o.number)}<br>${new Date(o.created_at||Date.now()).toLocaleString()}</div><hr class="s">`+
@@ -594,15 +642,15 @@ function showOrder(o,justSent){const c=o.customer,text=orderText(o),paid=o.pay_s
    <div class="tot"><span>Total</span><span>${fmt(o.total)}</span></div><div class="stamp ${paid?'ok':''}">${paid?'Paid ✓':WA?'Awaiting payment':'Payment to arrange'} · ${esc(o.status)}</div><hr>
    <div class="sm"><span>Deliver to</span><span style="text-align:right">${esc(c.name)}<br>${esc([c.addr,c.city,c.state,c.country].filter(Boolean).join(', '))}</span></div><hr>
    <p style="font-size:13px;margin:6px 0 10px">${paid?'Thank you. Your payment is in and your order is confirmed. We will message you when it ships.':act?(justSent?'Your order is in. WhatsApp should have opened with it, so just press send and we will reply with the payment details. If it did not open, use the button below.':'Your order is saved. Send it to us on WhatsApp and we will reply with the payment details.'):'Your order is saved. We will contact you on '+esc(c.phone)+' to confirm delivery and payment.'}</p>${act}
-   <button class="ghost" id="copyOrder" data-t="${esc(text)}">Copy order details</button>${bars(11)}<div class="thx">Thank you. Fashion fade, style is eternal.</div>`;
+   ${LIVE?`<button class="ghost" data-track="${esc(o.number)}">Track this order</button>`:''}<button class="ghost" id="copyOrder" data-t="${esc(text)}">Copy order details</button>${bars(11)}<div class="thx">Thank you. Fashion fade, style is eternal.</div>`;
   $('#rcpt').scrollTop=0}
 function placeLocal(d){ // preview mode: no server, build the order on the page
   const items=bag.map(b=>{const p=byId[b.id],v=p.cols[b.c];return{name:p.n,color:v.n,size:b.s,qty:b.q,unit:price(p),img:v.f}});
   const sub=bagFull(),tot=bagSum(),dl=deliveryFor(d);
   const o={number:'BK'+Date.now().toString(36).toUpperCase().slice(-6),customer:d,items,subtotal:sub,discount:sub-tot,delivery:dl,total:tot+(dl||0),status:'new',pay_status:'unpaid'};
   bag=[];try{localStorage.setItem('bk-bag','[]')}catch(e){}$('#bagN').textContent=0;return o}
-const openBag=on=>{closeMembers();$('#bagD').classList.toggle('open',on);$('#scrim').classList.toggle('on',on)};
-$('#bagBtn').onclick=()=>{renderBag();openBag(true)};$('#closeBag').onclick=()=>openBag(false);$('#scrim').onclick=()=>{openBag(false);closeMembers()};
+const openBag=on=>{closeMembers();if(on)closeTrack();$('#bagD').classList.toggle('open',on);$('#scrim').classList.toggle('on',on)};
+$('#bagBtn').onclick=()=>{renderBag();openBag(true)};$('#closeBag').onclick=()=>openBag(false);$('#scrim').onclick=()=>{openBag(false);closeMembers();closeTrack()};
 let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2600)}
 
 // ---- Top Members ----
@@ -659,7 +707,7 @@ $('#searchBtn').onclick=()=>openS(true);$('#closeSrch').onclick=()=>openS(false)
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#res [data-sid]');if(b)b.click()}});
 $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(b){$('#srch').classList.remove('open');openP(b.dataset.sid,0)}});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openS(true)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#srch').classList.contains('open'))openS(false);else if($('#memD').classList.contains('open'))closeMembers();else if($('#bagD').classList.contains('open'))openBag(false);else closeP()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#trkD').classList.contains('open'))closeTrack();else if($('#srch').classList.contains('open'))openS(false);else if($('#memD').classList.contains('open'))closeMembers();else if($('#bagD').classList.contains('open'))openBag(false);else closeP()}
   if(!sheetOpen()&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&scrollY<innerHeight*.6){ang=Math.round(ang/STEP)*STEP+(e.key==='ArrowLeft'?STEP:-STEP);idle=0}});
 
 // ---- currency, links, start ----
@@ -669,13 +717,63 @@ $$('[data-c]').forEach(b=>b.onclick=()=>setCur(b.dataset.c));
 $('#curCycle').onclick=()=>{const o=['NGN','USD','EUR'];setCur(o[(o.indexOf(cur)+1)%3]);toast('Prices in '+({NGN:'naira',USD:'dollars',EUR:'euros'})[cur])};
 renderTabs();setMemBtn();setCur(cur);
 $('#yr').textContent=new Date().getFullYear();
-$('#contact').innerHTML=[WA?`<a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp us</a>`:'',STORE.email?`<a href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a>`:'',`<a href="#members" id="footMem">Top Members</a>`].filter(Boolean).join('');
+$('#contact').innerHTML=[WA?`<a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp us</a>`:'',STORE.email?`<a href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a>`:'',`<a href="#track">Track your order</a>`,`<a href="#cam">Customer’s Cam</a>`,`<a href="#members" id="footMem">Top Members</a>`].filter(Boolean).join('');
 $('#footMem').addEventListener('click',e=>{e.preventDefault();openMembers()});
 const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'Bk_Luxury Worldwide · Drop 26',itemListElement:P.filter(p=>!p.locked).map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:p.n,image:p.cols[0].f,brand:{'@type':'Brand',name:'Bk_Luxury'},offers:{'@type':'Offer',priceCurrency:'NGN',price:p.p,availability:p.so?'https://schema.org/SoldOut':'https://schema.org/InStock'}}}))});document.head.append(ld);
+// ---- order tracking ----
+const TSTEPS=[['new','Order placed'],['confirmed','Confirmed'],['paid','Payment received'],['shipped','On the way'],['delivered','Delivered']],TRANK={new:0,confirmed:1,shipped:3,delivered:4};
+const when=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function trackForm(n,err){let last={};try{last=JSON.parse(localStorage.getItem('bk-track')||localStorage.getItem('bk-last')||'{}')}catch(e){}
+  const num=n||last.n||'',ph=(last.n===num&&last.p)||cust.phone||(ME&&ME.phone)||last.p||'';
+  $('#trkBody').innerHTML=`<div class="mhero"><small>Bk_LUXURY</small><h3>Track your order</h3><p>Enter your order number and the phone number you ordered with.</p></div>
+   ${LIVE?'':'<p class="note">Tracking works on the live store. In this preview nothing is looked up.</p>'}
+   <form class="form" id="trkF" style="margin-top:14px"><label>Order number<input name="number" required placeholder="BK10001" autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em" value="${esc(num)}"></label>
+   <label>Phone number<input name="phone" type="tel" required autocomplete="tel" value="${esc(ph)}"></label><div class="err" role="alert">${esc(err||'')}</div>
+   <button class="cta">Track order <span>⟶</span></button></form>
+   <p class="sub" style="font-size:13px;margin-top:12px">Your order number is on your receipt and in the WhatsApp message you sent us.</p>`;
+  $('#trkF').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),er=e.target.querySelector('.err'),b=e.target.querySelector('.cta');
+    if(!LIVE){er.textContent='This works on the live store.';return}
+    b.disabled=true;er.textContent='';
+    try{const r=await api('POST','api/orders/track',d);try{localStorage.setItem('bk-track',JSON.stringify({n:r.order.number,p:d.phone}))}catch(x){}showTrack(r.order)}
+    catch(x){er.textContent=x.message;b.disabled=false}};
+  if(num&&ph&&LIVE&&n)$('#trkF').requestSubmit()}
+function showTrack(o){const first=k=>(o.events.find(e=>e.status===k)||{}).at,cancel=o.status==='cancelled',rk=TRANK[o.status]??0,paid=o.pay_status==='paid';
+  const done=k=>k==='paid'?paid:k==='new'?true:rk>=TRANK[k];
+  const cur=cancel?-1:TSTEPS.findIndex(([k])=>!done(k));
+  const head={new:'We have your order',confirmed:'Confirmed',shipped:'On the way',delivered:'Delivered',cancelled:'Cancelled'}[o.status]||o.status;
+  const wa=WA?waLink(`Hi Bk_Luxury, I’m checking on my order ${o.number}.`):'';
+  $('#trkBody').innerHTML=`<div class="mhero"><small>ORDER ${esc(o.number)}</small><h3>${esc(head)}</h3><p>Hi ${esc(o.name)}. Placed ${when(o.created_at)} · ${fmt(o.total,'NGN')}${o.delivery===null?' + delivery':''}</p></div>
+   ${o.note?`<p class="trk-note" style="margin-top:12px"><b>From Bk:</b> ${esc(o.note)}</p>`:''}
+   ${cancel?'<p class="trk-note" style="margin-top:12px">This order was cancelled. Message us if that’s a surprise.</p>':`<ol class="trk-steps">${TSTEPS.map(([k,n],i)=>{const d=done(k),t=first(k);return`<li class="${d?'t-done':''}${i===cur?' t-now':''}"><i>${d?'✓':i+1}</i><div><b>${n}</b><small>${d?(t?when(t):'Done'):k==='paid'?'Pay on WhatsApp':i===cur?'Next up':'Waiting'}</small></div></li>`}).join('')}</ol>`}
+   <div class="trk-items">${o.items.map(l=>`<div><img src="${esc(l.img)}" alt=""><span><b>${esc(l.name)}</b><br>${esc(l.color)} · ${esc(l.size)} · ×${l.qty}</span></div>`).join('')}</div>
+   <div class="trk-actions">${wa?`<a class="cta wa" href="${wa}" target="_blank" rel="noopener">${WAI}Ask about this order <span>⟶</span></a>`:''}<button class="ghost" id="trkAgain">Track another order</button></div>`;
+  $('#trkAgain').onclick=()=>{try{localStorage.removeItem('bk-track')}catch(x){}trackForm('')}}
+function openTrack(n){closeP();$('#bagD').classList.remove('open');closeMembers();$('#srch').classList.remove('open');trackForm(n);$('#trkD').classList.add('open');$('#scrim').classList.add('on');if(!location.hash.startsWith('#track'))history.replaceState(null,'','#track')}
+function closeTrack(){if(!$('#trkD').classList.contains('open'))return;$('#trkD').classList.remove('open');$('#scrim').classList.remove('on');if(location.hash.startsWith('#track'))history.replaceState(null,'',location.pathname+location.search)}
+$('#closeTrk').onclick=closeTrack;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-track],a[href="#track"]');if(t){e.preventDefault();openTrack(t.dataset.track||'')}});
+
+// ---- the crew photos: tags that open the jersey ----
+$$('.ctag[data-open]').forEach(b=>{const[id,c]=b.dataset.open.split(':'),p=byId[id];if(!p||p.locked)return;const v=p.cols[+c]||p.cols[0];
+  b.textContent=`${p.n} · ${v.n} · ${fmt(price(p))}  →`;b.onclick=()=>openP(id,p.cols[+c]?+c:0)});
+
+// ---- Customer's Cam ----
+const CAM=(D.cam||[]).filter(x=>x&&x.img);
+const camWA=WA?waLink('Hi Bk_Luxury, here’s my fit for Customer’s Cam 📸 (pictures attached)'):'';
+if(camWA){$('#camSend').href=camWA;$('#camSend').hidden=false}
+$('#camGrid').innerHTML=CAM.map((x,i)=>{const p=x.product_id&&byId[x.product_id];return`<figure><button class="ph" data-cam="${i}" aria-label="Open picture${x.name?' from '+esc(x.name):''}"><img src="${esc(x.img)}" alt="${esc(x.caption||('A customer'+(x.name?', '+x.name+',':'')+' in Bk_Luxury'))}" loading="lazy"></button>
+  ${x.name||x.caption||p?`<figcaption>${x.name?`<b>${esc(x.name)}</b>`:''}${x.caption?`<span>${esc(x.caption)}</span>`:''}${p&&!p.locked?`<button class="wear" data-id="${p.id}">Wearing the ${esc(p.n)}</button>`:''}</figcaption>`:''}</figure>`}).join('')+
+  (CAM.length<4?`<div class="empty"><b>Your fit<br>could be here</b><span>Wearing Bk? Send us a picture on WhatsApp and we’ll post the best ones.</span>${camWA?`<a href="${camWA}" target="_blank" rel="noopener">Send your fit ⟶</a>`:''}</div>`:'');
+$('#camGrid').addEventListener('click',e=>{const w=e.target.closest('.wear');if(w){openP(w.dataset.id,0);return}
+  const b=e.target.closest('[data-cam]');if(b){const x=CAM[+b.dataset.cam];$('#camImg').src=x.img;$('#camImg').alt=b.querySelector('img').alt;$('#camCap').textContent=[x.name,x.caption].filter(Boolean).join(' · ');$('#camBox').showModal()}});
+$('#camClose').onclick=()=>$('#camBox').close();$('#camBox').addEventListener('click',e=>{if(e.target.id==='camBox')$('#camBox').close()});
+
 $('#rates').textContent=`Rates used for $ and €: ₦${RATE.USD.toLocaleString()} = $1, ₦${RATE.EUR.toLocaleString()} = €1 (approximate).`;
 async function fromHash(){const h=location.hash.slice(1);
   if(h.startsWith('p-')&&byId[h.slice(2)])openP(h.slice(2),0,true);
   else if(h==='members')openMembers();
+  else if(h==='track'||h.startsWith('track-'))openTrack(h.slice(6));
+  else if(h==='cam'){}
   else if(h.startsWith('order-')&&LIVE){const[,n,t]=h.split('-');try{const r=await api('GET',`api/orders/view?n=${encodeURIComponent(n)}&t=${encodeURIComponent(t)}`);bag=[];save();showOrder(r.order);$('#bagD').classList.add('open');$('#scrim').classList.add('on')}catch(e){toast(e.message)}history.replaceState(null,'',location.pathname)}
   else if(!h.startsWith('p-'))closeP()}
 addEventListener('hashchange',fromHash);fromHash();

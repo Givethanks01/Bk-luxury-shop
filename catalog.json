@@ -21,6 +21,10 @@
  },
  "categories": [
   [
+   "jerseys",
+   "Jerseys"
+  ],
+  [
    "sets",
    "Tracksuits"
   ],
@@ -42,6 +46,14 @@
   ]
  ],
  "ring": [
+  [
+   "jersey",
+   0
+  ],
+  [
+   "jersey",
+   1
+  ],
   [
    "world",
    0
@@ -140,6 +152,63 @@
   }
  ],
  "products": [
+  {
+   "id": "jersey",
+   "name": "Bk-Luxury Jersey",
+   "cat": "jerseys",
+   "price": 70000,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "details": [
+    "All-over Bk_Luxury script print",
+    "Bk star badge and Bk-Luxury logo on the front",
+    "Bk badge on the back",
+    "Boxy cropped fit, ribbed black collar",
+    "Light sports mesh, made to move"
+   ],
+   "parts": [],
+   "colors": [
+    {
+     "name": "Green",
+     "hex": "#12a150",
+     "front": "p/jersey-green-f.webp",
+     "back": "p/jersey-green-b.webp",
+     "model": null
+    },
+    {
+     "name": "Red",
+     "hex": "#c8102e",
+     "front": "p/jersey-red-f.webp",
+     "back": null,
+     "model": null
+    },
+    {
+     "name": "White & Green",
+     "hex": "#f4f8f5",
+     "front": "p/jersey-white-f.webp",
+     "back": "p/jersey-white-b.webp",
+     "model": null
+    },
+    {
+     "name": "Yellow & Green",
+     "hex": "#f5c400",
+     "front": "p/jersey-yellow-f.webp",
+     "back": "p/jersey-yellow-b.webp",
+     "model": null
+    }
+   ],
+   "members": false,
+   "early_until": null,
+   "stock": null,
+   "active": true,
+   "badge": "New",
+   "sort": -1
+  },
   {
    "id": "wave",
    "name": "Wave Tracksuit",
@@ -726,8 +795,7 @@
    ],
    "details": [
     "Magazine-cover front print",
-    "Small label print on the back",
-    "Picture shows front and back"
+    "Small label print on the back"
    ],
    "parts": [],
    "colors": [
@@ -735,28 +803,28 @@
      "name": "Black",
      "hex": "#111",
      "front": "p/joker-black-f.webp",
-     "back": null,
+     "back": "p/joker-black-b.webp",
      "model": null
     },
     {
      "name": "Yellow",
      "hex": "#ffd400",
      "front": "p/joker-yellow-f.webp",
-     "back": null,
+     "back": "p/joker-yellow-b.webp",
      "model": null
     },
     {
      "name": "White",
      "hex": "#fafafa",
      "front": "p/joker-white-f.webp",
-     "back": null,
+     "back": "p/joker-white-b.webp",
      "model": null
     },
     {
      "name": "Royal",
      "hex": "#1238ff",
      "front": "p/joker-blue-f.webp",
-     "back": null,
+     "back": "p/joker-blue-b.webp",
      "model": null
     }
    ],
@@ -780,8 +848,7 @@
    ],
    "details": [
     "Smoke graphic on the chest",
-    "Circle \"Fashion fade, style is eternal\" back print",
-    "Picture shows front and back"
+    "Circle \"Fashion fade, style is eternal\" back print"
    ],
    "parts": [],
    "colors": [
@@ -789,28 +856,28 @@
      "name": "Black",
      "hex": "#111",
      "front": "p/smoke-black-f.webp",
-     "back": null,
+     "back": "p/smoke-black-b.webp",
      "model": null
     },
     {
      "name": "Yellow",
      "hex": "#ffd400",
      "front": "p/smoke-yellow-f.webp",
-     "back": null,
+     "back": "p/smoke-yellow-b.webp",
      "model": null
     },
     {
      "name": "White",
      "hex": "#fafafa",
      "front": "p/smoke-white-f.webp",
-     "back": null,
+     "back": "p/smoke-white-b.webp",
      "model": null
     },
     {
      "name": "Royal",
      "hex": "#1238ff",
      "front": "p/smoke-blue-f.webp",
-     "back": null,
+     "back": "p/smoke-blue-b.webp",
      "model": null
     }
    ],
@@ -834,8 +901,7 @@
    ],
    "details": [
     "Koshieunti hazard-tape graphic",
-    "Full \"Humor is a big part of my style\" text back",
-    "Picture shows front and back"
+    "Full \"Humor is a big part of my style\" text back"
    ],
    "parts": [],
    "colors": [
@@ -843,28 +909,28 @@
      "name": "Black",
      "hex": "#111",
      "front": "p/humor-black-f.webp",
-     "back": null,
+     "back": "p/humor-black-b.webp",
      "model": null
     },
     {
      "name": "Yellow",
      "hex": "#ffd400",
      "front": "p/humor-yellow-f.webp",
-     "back": null,
+     "back": "p/humor-yellow-b.webp",
      "model": null
     },
     {
      "name": "White",
      "hex": "#fafafa",
      "front": "p/humor-white-f.webp",
-     "back": null,
+     "back": "p/humor-white-b.webp",
      "model": null
     },
     {
      "name": "Royal",
      "hex": "#1238ff",
      "front": "p/humor-blue-f.webp",
-     "back": null,
+     "back": "p/humor-blue-b.webp",
      "model": null
     }
    ],
@@ -1193,5 +1259,6 @@
    "active": true,
    "sort": 25
   }
- ]
+ ],
+ "cam": []
 }

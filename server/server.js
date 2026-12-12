@@ -44,7 +44,13 @@ CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, number TEXT UNIQUE NOT
   status TEXT NOT NULL DEFAULT 'new', pay_status TEXT NOT NULL DEFAULT 'unpaid', pay_ref TEXT, notes TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS payments(ref TEXT PRIMARY KEY, kind TEXT NOT NULL, target INTEGER NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS orders_created ON orders(created_at);`);
+CREATE TABLE IF NOT EXISTS order_events(id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE, status TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cam(id INTEGER PRIMARY KEY, img TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', caption TEXT NOT NULL DEFAULT '', product_id TEXT,
+  active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS orders_created ON orders(created_at);
+CREATE INDEX IF NOT EXISTS order_events_order ON order_events(order_id);`);
+// columns added after the first release
+for (const sql of ["ALTER TABLE orders ADD COLUMN public_note TEXT NOT NULL DEFAULT ''"]) { try { db.exec(sql) } catch { } }
 
 const q = (sql, ...a) => db.prepare(sql).all(...a);
 const q1 = (sql, ...a) => db.prepare(sql).get(...a);
@@ -78,6 +84,32 @@ if (!q1('SELECT COUNT(*) n FROM products').n) {
   });
   console.log(`Seeded ${cat.products.length} products from catalog.json`);
 }
+// ---------- bring in pieces added to catalog.json after the first run ----------
+// Only pieces never seen before are added, so a piece the admin deleted stays deleted and admin edits are kept.
+(function syncCatalog() {
+  let cat; try { cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog.json'), 'utf8')) } catch { return }
+  const s = settings(), have = new Set(q('SELECT id FROM products').map(r => r.id));
+  const seen = new Set(Array.isArray(s.catalog_seen) ? s.catalog_seen : have);
+  tx(() => {
+    const top = q1('SELECT MIN(sort) n FROM products').n ?? 0; let added = 0; const newIds = new Set();
+    cat.products.forEach((p, i) => {
+      if (!seen.has(p.id) && !have.has(p.id)) { run('INSERT INTO products(id,data,sort,updated_at) VALUES(?,?,?,?)', p.id, JSON.stringify(p), p.badge ? top - 1 - i : 1000 + i, now()); added++; newIds.add(p.id) }
+      if (have.has(p.id)) { // fill in back pictures that were added to the catalogue later (same front picture, no back yet)
+        const r = q1('SELECT data FROM products WHERE id=?', p.id), d = JSON.parse(r.data); let ch = false;
+        for (const c of d.colors) { const k = p.colors.find(x => x.front === c.front); if (k && k.back && !c.back) { c.back = k.back; ch = true } }
+        if (ch) { d.details = (d.details || []).filter(x => x !== 'Picture shows front and back'); run('UPDATE products SET data=? WHERE id=?', JSON.stringify(d), p.id) }
+      }
+      seen.add(p.id);
+    });
+    const cats = s.categories || [], keys = new Set(cats.map(c => c[0]));
+    const missing = (cat.categories || []).filter(c => !keys.has(c[0]));
+    if (missing.length) setSetting('categories', [...missing, ...cats]);
+    const ringAdd = (cat.ring || []).filter(r => newIds.has(r[0]));
+    if (ringAdd.length && Array.isArray(s.ring)) setSetting('ring', [...ringAdd, ...s.ring]);
+    setSetting('catalog_seen', [...seen]);
+    if (added) console.log(`Added ${added} new piece(s) from catalog.json`);
+  });
+})();
 
 // ---------- passwords and sessions ----------
 function hashPass(pw) { const salt = crypto.randomBytes(16); return 's1$' + salt.toString('hex') + '$' + crypto.scryptSync(pw, salt, 64).toString('hex') }
@@ -216,6 +248,7 @@ function cleanProduct(b, id) {
     members: !!b.members, early_until: b.early_until && !isNaN(Date.parse(b.early_until)) ? new Date(b.early_until).toISOString() : null,
     stock: b.stock === null || b.stock === '' || b.stock === undefined ? null : Math.max(0, Math.round(+b.stock || 0)),
     active: b.active !== false,
+    badge: str(b.badge, 20),
   };
   if (!p.name) throw httpErr(400, 'Add a product name.');
   if (!p.colors.length) throw httpErr(400, 'Add at least one colour with a front picture.');
@@ -235,7 +268,8 @@ route('GET', '/api/store', (req, res, { user }) => {
     members: { open: !!s.members_open, discount: s.member_discount, price: s.membership_price, months: s.membership_months, paid: s.membership_price > 0 && (!!PAYSTACK_KEY || !!String(s.whatsapp || '').replace(/\D/g, '')) },
     payments: { paystack: !!PAYSTACK_KEY },
     categories: s.categories, ring: s.ring, looks: s.looks,
-    products: storeProducts(user), me: publicUser(user),
+    products: storeProducts(user), me: publicUser(user), tracking: true,
+    cam: q('SELECT id,img,name,caption,product_id FROM cam WHERE active=1 ORDER BY sort,id DESC'),
   };
 });
 
@@ -328,6 +362,7 @@ route('POST', '/api/orders', async (req, res, { user }) => {
     const id = Number(run(`INSERT INTO orders(number,token,user_id,customer,items,subtotal,discount,delivery,total,created_at,updated_at) VALUES('tmp',?,?,?,?,?,?,?,?,?,?)`,
       rand(12), user ? user.id : null, JSON.stringify(customer), JSON.stringify(lines), subtotal, subtotal - total0, delivery, total, now(), now()).lastInsertRowid);
     run('UPDATE orders SET number=? WHERE id=?', 'BK' + (10000 + id), id);
+    run('INSERT INTO order_events(order_id,status,at) VALUES(?,?,?)', id, 'new', now());
     return q1('SELECT * FROM orders WHERE id=?', id);
   });
   let payUrl = null;
@@ -341,6 +376,24 @@ route('POST', '/api/orders', async (req, res, { user }) => {
 route('GET', '/api/orders/mine', (req, res, { user }) => {
   if (!user) throw httpErr(401, 'Sign in first.');
   return { orders: q('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 50', user.id).map(orderOut).map(o => (delete o.token, o)) };
+});
+// order tracking: anyone with the order number and the phone number on it
+const digits = v => String(v || '').replace(/\D/g, '');
+function trackOut(o) {
+  const c = JSON.parse(o.customer), ev = q('SELECT status,at FROM order_events WHERE order_id=? ORDER BY at,id', o.id);
+  if (!ev.length) ev.push({ status: 'new', at: o.created_at });
+  return { number: o.number, created_at: o.created_at, updated_at: o.updated_at, status: o.status, pay_status: o.pay_status, total: o.total, delivery: o.delivery,
+    city: c.city, name: c.name.split(' ')[0], note: o.public_note || '', events: ev,
+    items: JSON.parse(o.items).map(l => ({ name: l.name, color: l.color, size: l.size, qty: l.qty, img: l.img })) };
+}
+route('POST', '/api/orders/track', async (req, res) => {
+  const b = await json(req); limit('track:' + ip(req), 20, 15 * 60e3);
+  const n = str(b.number, 20).toUpperCase().replace(/[^A-Z0-9]/g, ''), ph = digits(b.phone);
+  if (!n) throw httpErr(400, 'Add your order number. It starts with BK.');
+  if (ph.length < 7) throw httpErr(400, 'Add the phone number you ordered with.');
+  const o = q1('SELECT * FROM orders WHERE number=?', n.startsWith('BK') ? n : 'BK' + n);
+  if (!o || digits(JSON.parse(o.customer).phone).slice(-7) !== ph.slice(-7)) throw httpErr(404, 'We couldn’t find that order. Check the order number and use the phone number you ordered with.');
+  return { order: trackOut(o) };
 });
 route('GET', '/api/orders/view', (req, res, { url }) => {
   const o = q1('SELECT * FROM orders WHERE number=? AND token=?', str(url.searchParams.get('n'), 20), str(url.searchParams.get('t'), 40));
@@ -401,7 +454,9 @@ route('PATCH', '/api/admin/orders/:id', async (req, res, { user, params }) => {
   const delivery = b.delivery === undefined ? o.delivery : (b.delivery === null || b.delivery === '' ? null : Math.max(0, Math.round(+b.delivery || 0)));
   tx(() => {
     if (status === 'cancelled' && o.status !== 'cancelled') restock(o, +1); if (o.status === 'cancelled' && status !== 'cancelled') restock(o, -1);
-    run('UPDATE orders SET status=?,pay_status=?,delivery=?,total=?,notes=?,updated_at=? WHERE id=?', status, pay, delivery, o.subtotal - o.discount + (delivery || 0), b.notes === undefined ? o.notes : str(b.notes, 2000), now(), o.id);
+    run('UPDATE orders SET status=?,pay_status=?,delivery=?,total=?,notes=?,public_note=?,updated_at=? WHERE id=?', status, pay, delivery, o.subtotal - o.discount + (delivery || 0), b.notes === undefined ? o.notes : str(b.notes, 2000), b.public_note === undefined ? o.public_note : str(b.public_note, 300), now(), o.id);
+    if (pay === 'paid' && o.pay_status !== 'paid') run('INSERT INTO order_events(order_id,status,at) VALUES(?,?,?)', o.id, 'paid', now());
+    if (status !== o.status) run('INSERT INTO order_events(order_id,status,at) VALUES(?,?,?)', o.id, status, now());
   });
   return { order: orderOut(q1('SELECT * FROM orders WHERE id=?', o.id)) };
 });
@@ -432,6 +487,27 @@ route('POST', '/api/admin/upload', async (req, res, { user }) => {
   if (!kind) throw httpErr(400, 'That file is not a picture.'); if (buf.length > 8e6) throw httpErr(413, 'Pictures must be under 8 MB.');
   const name = `${Date.now().toString(36)}-${rand(6)}.${kind}`; fs.writeFileSync(path.join(UPLOADS, name), buf); return { url: 'uploads/' + name };
 });
+// ---------- Customer's Cam: photos sent in by customers ----------
+const camClean = (b, old = {}) => ({ img: b.img === undefined ? old.img : imgPath(b.img), name: b.name === undefined ? old.name : str(b.name, 60), caption: b.caption === undefined ? old.caption : str(b.caption, 200),
+  product_id: b.product_id === undefined ? old.product_id : (str(b.product_id, 60) || null), active: b.active === undefined ? old.active : (b.active ? 1 : 0) });
+route('GET', '/api/admin/cam', (req, res, { user }) => { needAdmin(user); return { cam: q('SELECT * FROM cam ORDER BY sort,id DESC') } });
+route('POST', '/api/admin/cam', async (req, res, { user }) => {
+  needAdmin(user); const c = camClean(await json(req), { active: 1, name: '', caption: '', product_id: null }); if (!c.img) throw httpErr(400, 'Add a picture.');
+  const top = q1('SELECT MIN(sort) n FROM cam').n ?? 0;
+  const id = Number(run('INSERT INTO cam(img,name,caption,product_id,active,sort,created_at) VALUES(?,?,?,?,?,?,?)', c.img, c.name, c.caption, c.product_id, c.active, top - 1, now()).lastInsertRowid);
+  return { item: q1('SELECT * FROM cam WHERE id=?', id) };
+});
+route('PUT', '/api/admin/cam/order', async (req, res, { user }) => {
+  needAdmin(user); const ids = (await json(req)).ids; if (!Array.isArray(ids)) throw httpErr(400, 'Send the new order.');
+  tx(() => ids.forEach((id, i) => run('UPDATE cam SET sort=? WHERE id=?', i, +id))); return { ok: true };
+});
+route('PATCH', '/api/admin/cam/:id', async (req, res, { user, params }) => {
+  needAdmin(user); const old = q1('SELECT * FROM cam WHERE id=?', +params.id); if (!old) throw httpErr(404, 'Not found');
+  const c = camClean(await json(req), old); if (!c.img) throw httpErr(400, 'Add a picture.');
+  run('UPDATE cam SET img=?,name=?,caption=?,product_id=?,active=? WHERE id=?', c.img, c.name, c.caption, c.product_id, c.active, old.id);
+  return { item: q1('SELECT * FROM cam WHERE id=?', old.id) };
+});
+route('DELETE', '/api/admin/cam/:id', (req, res, { user, params }) => { needAdmin(user); run('DELETE FROM cam WHERE id=?', +params.id); return { ok: true } });
 route('GET', '/api/admin/members', (req, res, { user }) => {
   needAdmin(user);
   return { members: q("SELECT * FROM users WHERE member_status!='none' OR role='customer' ORDER BY COALESCE(member_since,created_at) DESC").map(u => ({ ...publicUser(u), source: u.member_source, invite_code: u.invite_code, created_at: u.created_at, orders: q1('SELECT COUNT(*) n FROM orders WHERE user_id=?', u.id).n })) };

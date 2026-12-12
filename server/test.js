@@ -40,9 +40,9 @@ const ok = (r, msg) => { if (r.status !== 200) throw new Error(`${msg}: ${r.stat
   await new Promise(r => srv.stdout.on('data', d => /store on/.test(d) && r()));
   let pass = 0; const step = async (name, fn) => { await fn(); pass++; console.log('  ✓ ' + name) };
   try {
-    await step('store loads 26 products and 3 looks, nobody signed in', async () => {
+    await step('store loads 27 products (jersey first) and 3 looks, nobody signed in', async () => {
       const s = ok(await api('guest', 'GET', '/api/store'), 'store');
-      assert.equal(s.products.length, 26); assert.equal(s.looks.length, 3); assert.equal(s.me, null);
+      assert.equal(s.products.length, 27); assert.equal(s.products[0].id, 'jersey'); assert.equal(s.products[0].badge, 'New'); assert.deepEqual(s.cam, []); assert.equal(s.looks.length, 3); assert.equal(s.me, null);
     });
     await step('static files: shop, admin, images; source and database are not served', async () => {
       for (const p of ['/', '/admin/', '/p/model-fade.webp']) assert.equal((await fetch(base + p)).status, 200, p);
@@ -142,6 +142,27 @@ const ok = (r, msg) => { if (r.status !== 200) throw new Error(`${msg}: ${r.stat
       assert.equal((await fetch(base + '/' + url)).status, 200);
       const p = ok(await api('admin', 'POST', '/api/admin/products', { name: 'Test Hoodie', cat: 'tops', price: 50000, sizes: ['M'], colors: [{ name: 'Black', hex: '#111', front: url }] }), 'create').product;
       assert.equal(p.id, 'test-hoodie'); assert.ok(ok(await api('guest', 'GET', '/api/store'), 's').products.some(x => x.id === 'test-hoodie'));
+    });
+    await step('customer tracks an order with number + phone; admin updates show up', async () => {
+      const o = ok(await api('trk', 'POST', '/api/orders', { items: [{ id: 'jersey', color: 1, size: 'L', qty: 1 }], customer: { name: 'Ada Obi', phone: '0803 123 4567', addr: '1 Allen Ave', city: 'Ikeja', state: 'Lagos', country: 'Nigeria' } }), 'order').order;
+      assert.equal(o.total, 70000 + 5000);
+      assert.equal((await api('x', 'POST', '/api/orders/track', { number: o.number, phone: '08099999999' })).status, 404);
+      let t = ok(await api('x', 'POST', '/api/orders/track', { number: o.number.toLowerCase(), phone: '+234 803 123 4567' }), 'track').order;
+      assert.equal(t.status, 'new'); assert.equal(t.name, 'Ada'); assert.equal(t.items[0].name, 'Bk-Luxury Jersey'); assert.equal(t.customer, undefined); assert.equal(t.token, undefined);
+      ok(await api('admin', 'PATCH', '/api/admin/orders/' + o.id, { status: 'shipped', pay_status: 'paid', public_note: 'Sent with GIG, waybill 778' }), 'ship');
+      t = ok(await api('x', 'POST', '/api/orders/track', { number: o.number.slice(2), phone: '8031234567' }), 'track2').order;
+      assert.equal(t.status, 'shipped'); assert.equal(t.note, 'Sent with GIG, waybill 778'); assert.deepEqual(t.events.map(e => e.status), ['new', 'paid', 'shipped']);
+    });
+    await step("Customer's Cam: admin adds, hides and orders pictures; shop shows visible ones", async () => {
+      assert.equal((await api('guest', 'POST', '/api/admin/cam', { img: 'p/crew-red.webp' })).status, 401);
+      const a = ok(await api('admin', 'POST', '/api/admin/cam', { img: 'p/crew-red.webp', name: '@ada', product_id: 'jersey' }), 'cam1').item;
+      const b = ok(await api('admin', 'POST', '/api/admin/cam', { img: 'p/crew-duo.webp' }), 'cam2').item;
+      assert.equal((await api('admin', 'POST', '/api/admin/cam', { img: 'https://evil.example/x.png' })).status, 400);
+      let cam = ok(await api('guest', 'GET', '/api/store'), 's').cam; assert.deepEqual(cam.map(x => x.id), [b.id, a.id]);
+      ok(await api('admin', 'PUT', '/api/admin/cam/order', { ids: [a.id, b.id] }), 'order');
+      ok(await api('admin', 'PATCH', '/api/admin/cam/' + b.id, { active: false }), 'hide');
+      cam = ok(await api('guest', 'GET', '/api/store'), 's').cam; assert.deepEqual(cam.map(x => x.id), [a.id]); assert.equal(cam[0].name, '@ada');
+      ok(await api('admin', 'DELETE', '/api/admin/cam/' + b.id, {}), 'del');
     });
     await step('CSV export works and neutralises spreadsheet formulas', async () => {
       const r = await api('admin', 'GET', '/api/admin/export/orders.csv'); assert.equal(r.status, 200); assert.match(r.body, /Order,Date,Status/);

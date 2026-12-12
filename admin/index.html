@@ -118,6 +118,11 @@ dialog::backdrop{background:rgba(10,10,10,.45)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;transition:transform .3s,visibility .3s;z-index:100;visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .hint{font-size:13px;color:var(--mute);margin:0}
+.camlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.camc{background:#fff;border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start}.camc.off{opacity:.6}
+.camc .ci{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#f2f1ec}.camc .ci img{width:100%;height:100%;object-fit:cover}
+.camc .ci .pill{position:absolute;left:8px;top:8px}.camc label{display:grid;gap:3px;font-size:12px;font-weight:600}
+.camc input,.camc select{font:inherit;font-size:14px;font-weight:400;border:1px solid #ddd;border-radius:8px;padding:7px 9px;width:100%}
 .warnbox{background:#fff6e0;border-radius:12px;padding:12px 14px;font-size:14px}
 .sub-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .sub-tabs button{padding:10px 12px;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -154,6 +159,7 @@ dialog::backdrop{background:rgba(10,10,10,.45)}
       <button data-v="orders">Orders <span class="badge" id="bOrders" hidden></span></button>
       <button data-v="products">Products</button>
       <button data-v="members">Top Members <span class="badge" id="bReq" hidden></span></button>
+      <button data-v="cam">Customer’s Cam</button>
       <button data-v="settings">Settings</button>
     </nav>
     <div class="foot"><span id="who"></span><a href="/" target="_blank" rel="noopener">View the shop ↗</a><button id="out">Sign out</button></div>
@@ -170,7 +176,8 @@ const N=n=>n==null?'—':'₦'+Number(n).toLocaleString('en-NG');
 const dt=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';
 const dtt=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 async function api(method,path,body){
-  const r=await fetch('/api/'+path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  const w=method!=='GET'; // every write is JSON (the server refuses other writes as a cross-site guard), even a DELETE with nothing to send
+  const r=await fetch('/api/'+path,{method,credentials:'same-origin',headers:w?{'Content-Type':'application/json'}:{},body:w?JSON.stringify(body||{}):undefined});
   const j=await r.json().catch(()=>({}));
   if(r.status===401&&!path.startsWith('auth/')){showLogin();throw new Error('Please sign in again.')}
   if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
@@ -194,7 +201,7 @@ async function start(){
   $('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=ME.email;go(location.hash.slice(1)||'dash')}
 
 // ---------- router ----------
-const views={dash,orders,products,members,settings};
+const views={dash,orders,products,members,cam,settings};
 function go(v){if(!views[v])v='dash';$$('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   history.replaceState(null,'','#'+v);$('#main').innerHTML='<p class="muted">Loading…</p>';views[v]().catch(e=>{$('#main').innerHTML=`<div class="card err">${esc(e.message)}</div>`})}
 $('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
@@ -259,9 +266,10 @@ function orderDlg(o,back){const c=o.customer,wa=waLink(c.phone,orderText(o));
     <label>Status<select name="status">${['new','confirmed','shipped','delivered','cancelled'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></label>
     <label>Payment<select name="pay_status"><option value="unpaid"${o.pay_status!=='paid'?' selected':''}>Unpaid</option><option value="paid"${o.pay_status==='paid'?' selected':''}>Paid</option></select></label>
     <label>Delivery fee (₦)<input name="delivery" type="number" min="0" step="100" value="${o.delivery??''}" placeholder="Not set"></label>
-    <label style="grid-column:1/-1">Private notes<textarea name="notes" placeholder="Courier, tracking number, anything for the team">${esc(o.notes)}</textarea></label>
+    <label style="grid-column:1/-1">Note for the customer <small>shown on their tracking page, e.g. “Sent with GIG, waybill 12345”</small><input name="public_note" maxlength="300" value="${esc(o.public_note||'')}"></label>
+    <label style="grid-column:1/-1">Private notes <small>only the team sees these</small><textarea name="notes" placeholder="Anything for the team">${esc(o.notes)}</textarea></label>
    </form>
-   <p class="hint">Cancelling puts the pieces back in stock. Marking paid by hand is for bank transfers and cash.</p>
+   <p class="hint">Customers follow each change on the shop’s <b>Track order</b> page with their order number and phone. Cancelling puts the pieces back in stock.</p>
   </div>
   <div class="df"><div class="tools">${wa?`<a class="btn sec sm" href="${wa}" target="_blank" rel="noopener">WhatsApp customer</a>`:''}<button class="btn sec sm" id="oCopy">Copy details</button></div><button class="btn" id="oSave">Save changes</button></div>`);
   $('#oCopy').onclick=()=>copy(orderText(o)+`\n\n${c.name}\n${c.phone}\n${c.addr}, ${[c.city,c.state,c.country].filter(Boolean).join(', ')}`);
@@ -284,6 +292,7 @@ function productDlg(p){const isNew=!p;p=p?structuredClone(p):{name:'',cat:CATS[0
   <form class="db" id="pF">
    <div class="grid3"><label style="grid-column:span 2">Name<input name="name" required value="${esc(p.name)}"></label><label>Category<select name="cat">${CATS.map(([k,n])=>`<option value="${k}"${k===p.cat?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
    <div class="grid3"><label>Price (₦)<input name="price" type="number" min="0" step="500" required value="${p.price}"></label><label>Stock <small>blank = not tracked</small><input name="stock" type="number" min="0" value="${p.stock??''}"></label><label>Sizes <small>comma separated</small><input name="sizes" value="${esc(p.sizes.join(', '))}"></label></div>
+   <label style="max-width:300px">Badge <small>optional, e.g. New or Restocked</small><input name="badge" maxlength="20" value="${esc(p.badge||'')}"></label>
    <label>Details <small>one per line, shown on the invoice</small><textarea name="details">${esc(p.details.join('\n'))}</textarea></label>
    <label>What the set includes <small>optional, one per line</small><textarea name="parts" style="min-height:50px">${esc(p.parts.join('\n'))}</textarea></label>
    <div class="card" style="background:#f7f6f2;display:grid;gap:10px"><b style="font-size:14px">Visibility</b>
@@ -300,7 +309,7 @@ function productDlg(p){const isNew=!p;p=p?structuredClone(p):{name:'',cat:CATS[0
   const f=$('#pF');
   const sync=()=>{const d=new FormData(f);p.name=d.get('name');p.cat=d.get('cat');p.price=d.get('price');p.stock=d.get('stock')===''?null:+d.get('stock');
     p.sizes=d.get('sizes').split(',').map(s=>s.trim()).filter(Boolean);p.details=d.get('details').split('\n').map(s=>s.trim()).filter(Boolean);p.parts=d.get('parts').split('\n').map(s=>s.trim()).filter(Boolean);
-    p.active=!!d.get('active');p.members=!!d.get('members');p.early_until=d.get('early')?new Date(d.get('early')+'T23:59:00').toISOString():null;
+    p.badge=d.get('badge')||'';p.active=!!d.get('active');p.members=!!d.get('members');p.early_until=d.get('early')?new Date(d.get('early')+'T23:59:00').toISOString():null;
     $$('[data-ci]').forEach(el=>{p.colors[+el.dataset.ci][el.dataset.k]=el.value})};
   $('#addCol').onclick=()=>{sync();p.colors.push({name:'',hex:'#ffffff',front:'',back:null,model:null});render()};
   f.addEventListener('click',async e=>{const rm=e.target.closest('[data-rmc]');if(rm){sync();p.colors.splice(+rm.dataset.rmc,1);render();return}
@@ -318,6 +327,26 @@ function pickImage(){return new Promise(res=>{const i=document.createElement('in
     try{const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
       let data=c.toDataURL('image/webp',.88);if(!data.startsWith('data:image/webp'))data=c.toDataURL('image/png');
       const r=await api('POST','admin/upload',{data});toast('Picture uploaded');res(r.url)}catch(e){toast(e.message);res(null)}};i.click()})}
+
+// ---------- Customer's Cam ----------
+async function cam(){const[r,pr]=await Promise.all([api('GET','admin/cam'),api('GET','admin/products')]);const list=r.cam,prods=pr.products;
+  const opts=sel=>`<option value="">No piece linked</option>${prods.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}`;
+  $('#main').innerHTML=`<div class="head"><h1>Customer’s Cam <span class="muted" style="font-weight:400">${list.length}</span></h1><button class="btn" id="cAdd">+ Add pictures</button></div>
+   <p class="hint" style="margin-top:-6px">Pictures customers send you on WhatsApp. Save them to your phone, add them here, and they show in the Customer’s Cam section of the shop, newest first. Ask the customer before posting.</p>
+   ${list.length?`<div class="camlist">${list.map((x,i)=>`<div class="camc${x.active?'':' off'}" data-cid="${x.id}"><div class="ci"><img src="/${esc(x.img)}" alt="" loading="lazy">${x.active?'':'<span class="pill cancelled">Hidden</span>'}</div>
+     <label>Name or @handle<input data-k="name" maxlength="60" value="${esc(x.name)}" placeholder="e.g. @ada.wears"></label>
+     <label>Caption<input data-k="caption" maxlength="200" value="${esc(x.caption)}" placeholder="optional"></label>
+     <label>Wearing<select data-k="product_id">${opts(x.product_id)}</select></label>
+     <div class="tools"><button class="btn sec sm" data-up ${i?'':'disabled'} aria-label="Move earlier">↑</button><button class="btn sec sm" data-dn ${i<list.length-1?'':'disabled'} aria-label="Move later">↓</button><button class="btn sec sm" data-vis>${x.active?'Hide':'Show'}</button><button class="btn bad sm" data-rm>Delete</button></div></div>`).join('')}</div>`
+   :'<div class="empty card">No pictures yet. When customers send you photos in their Bk pieces, add them here with <b>+ Add pictures</b>.</div>'}`;
+  $('#cAdd').onclick=async()=>{const url=await pickImage();if(!url)return;try{await api('POST','admin/cam',{img:url});toast('Added to Customer’s Cam');cam()}catch(e){toast(e.message)}};
+  const box=$('.camlist');if(!box)return;
+  box.addEventListener('change',async e=>{const el=e.target.closest('[data-k]');if(!el)return;const id=el.closest('[data-cid]').dataset.cid;
+    try{await api('PATCH','admin/cam/'+id,{[el.dataset.k]:el.value});toast('Saved')}catch(x){toast(x.message)}});
+  box.addEventListener('click',async e=>{const c=e.target.closest('[data-cid]');if(!c)return;const id=+c.dataset.cid,x=list.find(y=>y.id===id),i=list.indexOf(x);
+    if(e.target.closest('[data-rm]')){if(!confirm('Delete this picture from Customer’s Cam?'))return;await api('DELETE','admin/cam/'+id);toast('Deleted');cam()}
+    else if(e.target.closest('[data-vis]')){await api('PATCH','admin/cam/'+id,{active:!x.active});cam()}
+    else if(e.target.closest('[data-up],[data-dn]')){const j=i+(e.target.closest('[data-up]')?-1:1),ids=list.map(y=>y.id);[ids[i],ids[j]]=[ids[j],ids[i]];await api('PUT','admin/cam/order',{ids});cam()}})}
 
 // ---------- members ----------
 let mtab='members';
