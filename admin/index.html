@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bk_Luxury · Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23ff6a13'%3EBK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Archivo:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* The back office for the same brand: same ink, orange and type, but quiet, dense and built for work. */
+:root{--bg:#efeee9;--card:#fff;--ink:#0b0b0b;--mute:#6b6a65;--line:#e3e1db;--acc:#ff6a13;--bar:#e85a0c;--ok:#0a7d33;--warn:#9a5b00;--bad:#b3261e;--r:16px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:600}
+.brand{font-family:Michroma,sans-serif;font-size:15px;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn.bad{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px #f0c9c5}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;font-size:15px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:0}
+textarea{min-height:80px;resize:vertical}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}
+label small{font-weight:400;color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--ink)}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(50% 50% at 20% 80%,rgba(255,106,19,.25),transparent 70%),radial-gradient(40% 40% at 85% 15%,rgba(255,212,0,.25),transparent 70%),var(--bg)}
+.login form{width:min(380px,100%);background:#fff;border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.login h1{font-family:Michroma,sans-serif;font-weight:400;font-size:22px}
+.err{color:var(--bad);font-size:13px;min-height:1em}
+/* shell */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100svh}
+.side{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100svh}
+.side nav{display:grid;gap:2px}
+.side nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+.side nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.side nav button[aria-current=page]{background:#fff;color:var(--ink)}
+.side .badge{background:var(--acc);color:#000;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+.side .foot{margin-top:auto;display:grid;gap:8px;font-size:13px;color:rgba(255,255,255,.6)}
+.side .foot a,.side .foot button{color:#fff;text-align:left}
+main{padding:26px clamp(14px,3vw,36px) 60px;display:grid;gap:18px;align-content:start}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head h1{font-size:24px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 1px 0 var(--line)}
+.card h2{font-size:15px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{background:#fff;border-radius:var(--r);padding:16px;display:grid;gap:4px;text-align:left}
+.tile small{color:var(--mute);font-size:13px}.tile b{font-size:26px;font-weight:600;letter-spacing:-.01em}
+button.tile:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* chart */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.chart .gl{stroke:#ecebe6;stroke-width:1}
+.chart .ax{fill:var(--mute);font-size:11px}
+.chart .bar{fill:var(--bar)}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover+.bar,.chart g:hover .bar{fill:#b94508}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+details.tbl summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:8px}
+/* tables */
+.tw{overflow:auto;background:#fff;border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:#fff}
+td{padding:10px 12px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover td{background:#faf9f6}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--mute)}.mono{font-family:"Space Mono",monospace;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;background:#f1f0ec}
+.pill.new{background:#fff1e8;color:#a94300}.pill.confirmed{background:#eef3ff;color:#1f45b8}.pill.shipped{background:#f2ecff;color:#5b2fb3}
+.pill.delivered,.pill.paid,.pill.active{background:#e7f5ec;color:var(--ok)}.pill.cancelled,.pill.revoked{background:#fdecea;color:var(--bad)}
+.pill.unpaid,.pill.expired,.pill.pending{background:#fff6e0;color:var(--warn)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools input{max-width:260px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+/* products */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{background:#fff;border-radius:var(--r);padding:12px;display:grid;gap:8px;text-align:left}
+.pc:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pc .im{aspect-ratio:1;background:#f5f4f0;border-radius:12px;display:grid;place-items:center;padding:10px;position:relative}
+.pc .im img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}.pc .tags{z-index:1}
+.pc .tags{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.pc b{font-size:14px}.pc .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:13px}
+/* dialog */
+dialog{border:0;border-radius:22px;padding:0;width:min(760px,calc(100% - 20px));max-height:calc(100svh - 30px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,10,10,.45)}
+.dlg{display:grid;grid-template-rows:auto 1fr auto;max-height:calc(100svh - 30px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:18px}
+.db{overflow:auto;padding:18px 20px;display:grid;gap:14px}
+.df{display:flex;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
+.it img{width:52px;height:52px;object-fit:contain;background:#f5f4f0;border-radius:10px}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.colors{display:grid;gap:10px}
+.colrow{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.colrow .top{display:grid;grid-template-columns:1fr 56px auto;gap:8px;align-items:end}
+.colrow input[type=color]{height:42px;padding:3px}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pic{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
+.pic .box{aspect-ratio:1;border-radius:10px;background:#f5f4f0;display:grid;place-items:center;overflow:hidden;position:relative;border:1.5px dashed #d8d6cf;cursor:pointer}
+.pic .box img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.pic .box span{font-size:22px;color:#b5b3ab}
+.pic .x{position:absolute;right:4px;top:4px;background:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.code{font-family:"Space Mono",monospace;font-size:22px;letter-spacing:.08em;background:#f5f4f0;border-radius:12px;padding:14px;text-align:center;user-select:all}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;transition:transform .3s,visibility .3s;z-index:100;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.warnbox{background:#fff6e0;border-radius:12px;padding:12px 14px;font-size:14px}
+.sub-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sub-tabs button{padding:10px 12px;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.sub-tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;align-content:start}
+  .side nav button{flex:none}.plist{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:10px;overflow-x:auto}
+  .side .brand{font-size:12px;flex:none}
+  .side nav{display:flex;gap:2px}.side nav button{padding:8px 10px;white-space:nowrap}
+  .side .foot{display:none}
+  .two,.grid3{grid-template-columns:1fr}
+  .pics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <form id="loginF">
+    <div class="brand">Bk_LUXURY</div>
+    <h1>Admin</h1>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn">Sign in</button>
+  </form>
+</div>
+<div class="shell" id="app" hidden>
+  <aside class="side">
+    <div class="brand">Bk_LUXURY<br><small style="font-family:Archivo;opacity:.6;font-size:12px">Admin</small></div>
+    <nav id="nav">
+      <button data-v="dash">Dashboard</button>
+      <button data-v="orders">Orders <span class="badge" id="bOrders" hidden></span></button>
+      <button data-v="products">Products</button>
+      <button data-v="members">Top Members <span class="badge" id="bReq" hidden></span></button>
+      <button data-v="settings">Settings</button>
+    </nav>
+    <div class="foot"><span id="who"></span><a href="/" target="_blank" rel="noopener">View the shop ↗</a><button id="out">Sign out</button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>n==null?'—':'₦'+Number(n).toLocaleString('en-NG');
+const dt=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';
+const dtt=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function api(method,path,body){
+  const r=await fetch('/api/'+path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&!path.startsWith('auth/')){showLogin();throw new Error('Please sign in again.')}
+  if(!r.ok)throw new Error(j.error||'Something went wrong.');return j}
+let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2600)};
+const copy=(t,m='Copied')=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Copy failed'));
+const waLink=(phone,text)=>{let d=String(phone||'').replace(/\D/g,'');if(d.startsWith('0'))d='234'+d.slice(1);return d?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
+const dlg=$('#dlg');
+function openDlg(html){dlg.innerHTML=`<div class="dlg">${html}</div>`;dlg.showModal();dlg.querySelector('[data-close]')?.addEventListener('click',()=>dlg.close())}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// ---------- auth ----------
+let ME=null,STORE=null;
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;$('#loginF [name=email]').focus()}
+$('#loginF').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent='';
+  try{const r=await api('POST','auth/login',Object.fromEntries(new FormData(e.target)));if(r.me.role!=='admin'){$('#loginErr').textContent='This account is not an admin.';await api('POST','auth/logout');return}start()}
+  catch(x){$('#loginErr').textContent=x.message}};
+$('#out').onclick=async()=>{await api('POST','auth/logout').catch(()=>{});location.reload()};
+async function start(){
+  const s=await api('GET','store');ME=s.me;STORE=s;
+  if(!ME||ME.role!=='admin'){showLogin();return}
+  $('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=ME.email;go(location.hash.slice(1)||'dash')}
+
+// ---------- router ----------
+const views={dash,orders,products,members,settings};
+function go(v){if(!views[v])v='dash';$$('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  history.replaceState(null,'','#'+v);$('#main').innerHTML='<p class="muted">Loading…</p>';views[v]().catch(e=>{$('#main').innerHTML=`<div class="card err">${esc(e.message)}</div>`})}
+$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+function badges(s){$('#bOrders').hidden=!s.open;$('#bOrders').textContent=s.open;$('#bReq').hidden=!s.requests;$('#bReq').textContent=s.requests}
+
+// ---------- dashboard ----------
+async function dash(){const s=await api('GET','admin/summary');badges(s);
+  const max=Math.max(1,...s.days.map(d=>d.orders)),W=600,H=200,pl=26,pb=22,bw=Math.min(14,(W-pl)/s.days.length-4),step=(W-pl)/s.days.length;
+  const ticks=[...new Set([0,Math.ceil(max/2),max])];
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per day, last 30 days">
+   ${ticks.map(t=>{const y=H-pb-(t/max)*(H-pb-10);return`<line class="gl" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text class="ax" x="${pl-6}" y="${y+4}" text-anchor="end">${t}</text>`}).join('')}
+   ${s.days.map((d,i)=>{const h=(d.orders/max)*(H-pb-10),x=pl+i*step+(step-bw)/2,y=H-pb-h,r=Math.min(4,h);
+     return`<g data-i="${i}"><rect class="hit" x="${pl+i*step}" y="0" width="${step}" height="${H-pb}"/>${h>0?`<path class="bar" d="M${x},${H-pb}V${y+r}Q${x},${y} ${x+r},${y}H${x+bw-r}Q${x+bw},${y} ${x+bw},${y+r}V${H-pb}Z"/>`:''}</g>`}).join('')}
+   ${[0,10,20,29].map(i=>`<text class="ax" x="${pl+i*step+step/2}" y="${H-4}" text-anchor="middle">${new Date(s.days[i].day).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`).join('')}</svg>`;
+  $('#main').innerHTML=`<div class="head"><h1>Dashboard</h1><a class="btn sec sm" href="/" target="_blank" rel="noopener">Open the shop ↗</a></div>
+   <div class="tiles">
+    <div class="tile"><small>Paid revenue</small><b>${N(s.revenue)}</b></div>
+    <button class="tile" data-go="orders" data-f="unpaid"><small>Awaiting payment</small><b>${N(s.unpaid)}</b></button>
+    <button class="tile" data-go="orders"><small>Orders</small><b>${s.orders}</b></button>
+    <button class="tile" data-go="orders" data-f="new"><small>Need action</small><b>${s.open}</b></button>
+    <button class="tile" data-go="members"><small>Top Members</small><b>${s.members}</b></button>
+    <button class="tile" data-go="members" data-f="requests"><small>Invite requests</small><b>${s.requests}</b></button>
+   </div>
+   <div class="two">
+    <div class="card"><h2>Orders per day · last 30 days</h2><div class="chart" id="chart">${svg}<div class="tip" id="tip"></div></div>
+      <details class="tbl"><summary>Show as a table</summary><div class="tw" style="max-height:240px"><table><tr><th>Day</th><th class="num">Orders</th><th class="num">Paid revenue</th></tr>${s.days.slice().reverse().map(d=>`<tr><td>${dt(d.day)}</td><td class="num">${d.orders}</td><td class="num">${N(d.revenue)}</td></tr>`).join('')}</table></div></details></div>
+    <div class="card"><h2>Best sellers</h2>${s.top.length?`<table>${s.top.map(([n,q])=>`<tr><td>${esc(n)}</td><td class="num">${q} sold</td></tr>`).join('')}</table>`:'<p class="hint">Sales show here after the first orders.</p>'}
+      ${s.sold_out.length?`<h2 style="margin-top:16px">Sold out</h2><p class="hint">${s.sold_out.map(esc).join(', ')}</p>`:''}</div>
+   </div>
+   <div class="card"><h2>Latest orders</h2>${orderTable(s.recent)}</div>`;
+  const tip=$('#tip'),ch=$('#chart');
+  ch.addEventListener('pointermove',e=>{const g=e.target.closest('g[data-i]');if(!g){tip.style.opacity=0;return}const d=s.days[+g.dataset.i],r=ch.getBoundingClientRect();
+    tip.innerHTML=`<b>${dt(d.day)}</b> · ${d.orders} order${d.orders===1?'':'s'}${d.revenue?' · '+N(d.revenue)+' paid':''}`;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1});
+  ch.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  $('#main').onclick=(e=>{const t=e.target.closest('[data-go]');if(t){ofilter=t.dataset.go==='orders'?(t.dataset.f||'all'):ofilter;mtab=t.dataset.f==='requests'?'requests':mtab;go(t.dataset.go)}});
+  bindOrderRows(s.recent,dash)}
+
+// ---------- orders ----------
+let ofilter='all',oq='';
+const payPill=o=>`<span class="pill ${o.pay_status}">${o.pay_status==='paid'?'Paid':'Unpaid'}</span>`;
+function orderTable(list){if(!list.length)return'<div class="empty">No orders yet.</div>';
+  return`<div class="tw"><table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th class="hide-s">Items</th><th class="num">Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+  ${list.map(o=>`<tr class="row" data-oid="${o.id}" tabindex="0"><td class="mono">${esc(o.number)}</td><td class="muted">${dtt(o.created_at)}</td><td>${esc(o.customer.name)}<br><small class="muted">${esc(o.customer.city)}${o.user_id?' · account':''}</small></td><td class="hide-s">${o.items.reduce((a,l)=>a+l.qty,0)}</td><td class="num">${N(o.total)}${o.delivery==null?'<br><small class="muted">+ delivery</small>':''}</td><td>${payPill(o)}</td><td><span class="pill ${o.status}">${esc(o.status)}</span></td></tr>`).join('')}</tbody></table></div>`}
+function bindOrderRows(list,back){$$('[data-oid]').forEach(r=>{const h=()=>orderDlg(list.find(o=>o.id==r.dataset.oid),back);r.onclick=h;r.onkeydown=e=>{if(e.key==='Enter')h()}})}
+async function orders(){
+  const r=await api('GET',`admin/orders?status=${ofilter}&q=${encodeURIComponent(oq)}`);
+  $('#main').innerHTML=`<div class="head"><h1>Orders</h1><a class="btn sec sm" href="/api/admin/export/orders.csv">Export CSV</a></div>
+   <div class="tools"><div class="chips" id="ochips">${[['all','All'],['new','New'],['unpaid','Unpaid'],['confirmed','Confirmed'],['shipped','Shipped'],['delivered','Delivered'],['cancelled','Cancelled']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===ofilter}">${n}</button>`).join('')}</div>
+   <input type="search" id="oq" placeholder="Search name, phone, order no." value="${esc(oq)}"></div>${orderTable(r.orders)}`;
+  $('#ochips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){ofilter=b.dataset.f;orders()}};
+  let t;$('#oq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{oq=e.target.value;orders().then(()=>{const i=$('#oq');i.focus();i.setSelectionRange(i.value.length,i.value.length)})},300)};
+  bindOrderRows(r.orders,orders)}
+function orderText(o){const c=o.customer;return`Hi ${c.name.split(' ')[0]}, this is Bk_Luxury about your order ${o.number}:\n${o.items.map(l=>`${l.qty} × ${l.name} (${l.color}, ${l.size})`).join('\n')}\nTotal: ${N(o.total)}${o.delivery==null?' + delivery':''}`}
+function orderDlg(o,back){const c=o.customer,wa=waLink(c.phone,orderText(o));
+  openDlg(`<div class="dh"><h2>Order <span class="mono">${esc(o.number)}</span></h2><button class="btn sec sm" data-close>Close</button></div>
+  <div class="db">
+   <div class="grid2"><dl class="kv"><dt>Placed</dt><dd>${dtt(o.created_at)}</dd><dt>Customer</dt><dd>${esc(c.name)}${o.user_id?' <span class="pill">account</span>':''}</dd><dt>Phone</dt><dd><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></dd>${c.email?`<dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>`:''}</dl>
+   <dl class="kv"><dt>Deliver to</dt><dd>${esc(c.addr)}<br>${esc([c.city,c.state,c.country].filter(Boolean).join(', '))}</dd>${c.note?`<dt>Note</dt><dd>${esc(c.note)}</dd>`:''}${o.pay_ref?`<dt>Paystack</dt><dd class="mono">${esc(o.pay_ref)}</dd>`:''}</dl></div>
+   <div class="items">${o.items.map(l=>`<div class="it"><img src="/${esc(l.img)}" alt=""><div><b>${esc(l.name)}</b><br><small class="muted">${esc(l.color)} · ${esc(l.size)} · ×${l.qty}${l.unit<l.price?' · member price':''}</small></div><span>${N(l.unit*l.qty)}</span></div>`).join('')}</div>
+   <dl class="kv" style="justify-content:end;text-align:right"><dt>Subtotal</dt><dd>${N(o.subtotal)}</dd>${o.discount?`<dt>Member discount</dt><dd>−${N(o.discount)}</dd>`:''}<dt>Delivery</dt><dd>${o.delivery==null?'not set':N(o.delivery)}</dd><dt><b>Total</b></dt><dd><b>${N(o.total)}</b></dd></dl>
+   <form id="oF" class="grid3">
+    <label>Status<select name="status">${['new','confirmed','shipped','delivered','cancelled'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></label>
+    <label>Payment<select name="pay_status"><option value="unpaid"${o.pay_status!=='paid'?' selected':''}>Unpaid</option><option value="paid"${o.pay_status==='paid'?' selected':''}>Paid</option></select></label>
+    <label>Delivery fee (₦)<input name="delivery" type="number" min="0" step="100" value="${o.delivery??''}" placeholder="Not set"></label>
+    <label style="grid-column:1/-1">Private notes<textarea name="notes" placeholder="Courier, tracking number, anything for the team">${esc(o.notes)}</textarea></label>
+   </form>
+   <p class="hint">Cancelling puts the pieces back in stock. Marking paid by hand is for bank transfers and cash.</p>
+  </div>
+  <div class="df"><div class="tools">${wa?`<a class="btn sec sm" href="${wa}" target="_blank" rel="noopener">WhatsApp customer</a>`:''}<button class="btn sec sm" id="oCopy">Copy details</button></div><button class="btn" id="oSave">Save changes</button></div>`);
+  $('#oCopy').onclick=()=>copy(orderText(o)+`\n\n${c.name}\n${c.phone}\n${c.addr}, ${[c.city,c.state,c.country].filter(Boolean).join(', ')}`);
+  $('#oSave').onclick=async()=>{const d=Object.fromEntries(new FormData($('#oF')));if(d.status==='cancelled'&&o.status!=='cancelled'&&!confirm('Cancel this order and put the pieces back in stock?'))return;
+    try{await api('PATCH','admin/orders/'+o.id,{...d,delivery:d.delivery===''?null:+d.delivery});toast('Order updated');dlg.close();back()}catch(e){toast(e.message)}}}
+
+// ---------- products ----------
+let PRODS=[],CATS=[];
+async function products(){const r=await api('GET','admin/products');PRODS=r.products;CATS=r.categories;
+  const cn=Object.fromEntries(CATS);
+  $('#main').innerHTML=`<div class="head"><h1>Products <span class="muted" style="font-weight:400">${PRODS.length}</span></h1><button class="btn" id="pNew">+ New product</button></div>
+   <div class="plist">${PRODS.map(p=>{const early=p.early_until&&Date.parse(p.early_until)>Date.now();return`<button class="pc" data-pid="${esc(p.id)}"><div class="im"><img src="/${esc(p.colors[0]?.front)}" alt="" loading="lazy"><div class="tags">${p.active===false?'<span class="pill cancelled">Hidden</span>':''}${p.members?'<span class="pill shipped">★ Members</span>':''}${early?'<span class="pill confirmed">Early access</span>':''}${p.stock===0?'<span class="pill cancelled">Sold out</span>':p.stock!=null?`<span class="pill">${p.stock} left</span>`:''}${p.colors.some(c=>c.model)?'<span class="pill new">On model</span>':''}</div></div>
+     <b>${esc(p.name)}</b><div class="r"><span>${N(p.price)}</span><span class="muted">${esc(cn[p.cat]||p.cat)} · ${p.colors.length} col.</span></div></button>`}).join('')}</div>`;
+  $('#pNew').onclick=()=>productDlg(null);
+  $$('[data-pid]').forEach(b=>b.onclick=()=>productDlg(PRODS.find(p=>p.id===b.dataset.pid)))}
+function picBox(key,src,label){return`<div class="pic">${label}<div class="box" data-pick="${key}">${src?`<img src="/${esc(src)}" alt=""><button type="button" class="x" data-clear="${key}" aria-label="Remove picture">✕</button>`:'<span>+</span>'}</div></div>`}
+function productDlg(p){const isNew=!p;p=p?structuredClone(p):{name:'',cat:CATS[0]?.[0]||'tops',price:'',sizes:['S','M','L','XL','XXL'],details:[],parts:[],colors:[{name:'Black',hex:'#111111',front:'',back:null,model:null}],members:false,early_until:null,stock:null,active:true};
+  const render=()=>{const early=p.early_until?p.early_until.slice(0,10):'';
+  openDlg(`<div class="dh"><h2>${isNew?'New product':esc(p.name)}</h2><button class="btn sec sm" data-close>Close</button></div>
+  <form class="db" id="pF">
+   <div class="grid3"><label style="grid-column:span 2">Name<input name="name" required value="${esc(p.name)}"></label><label>Category<select name="cat">${CATS.map(([k,n])=>`<option value="${k}"${k===p.cat?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+   <div class="grid3"><label>Price (₦)<input name="price" type="number" min="0" step="500" required value="${p.price}"></label><label>Stock <small>blank = not tracked</small><input name="stock" type="number" min="0" value="${p.stock??''}"></label><label>Sizes <small>comma separated</small><input name="sizes" value="${esc(p.sizes.join(', '))}"></label></div>
+   <label>Details <small>one per line, shown on the invoice</small><textarea name="details">${esc(p.details.join('\n'))}</textarea></label>
+   <label>What the set includes <small>optional, one per line</small><textarea name="parts" style="min-height:50px">${esc(p.parts.join('\n'))}</textarea></label>
+   <div class="card" style="background:#f7f6f2;display:grid;gap:10px"><b style="font-size:14px">Visibility</b>
+    <label class="chk"><input type="checkbox" name="active"${p.active!==false?' checked':''}> Show in the shop</label>
+    <label class="chk"><input type="checkbox" name="members"${p.members?' checked':''}> ★ Top Members only (always)</label>
+    <label style="max-width:300px">Early access for members until <small>then everyone can buy it</small><input type="date" name="early" value="${early}"></label></div>
+   <div><b style="font-size:14px">Colours and pictures</b><p class="hint">Front picture is required. Use cut-out pictures (no background) for the cleanest look. Model pictures turn on the “On model” view.</p></div>
+   <div class="colors">${p.colors.map((c,i)=>`<div class="colrow"><div class="top"><label>Colour name<input data-ci="${i}" data-k="name" value="${esc(c.name)}"></label><label>Swatch<input type="color" data-ci="${i}" data-k="hex" value="${/^#[0-9a-f]{6}$/i.test(c.hex)?c.hex:'#111111'}"></label>${p.colors.length>1?`<button type="button" class="btn bad sm" data-rmc="${i}">Remove</button>`:'<span></span>'}</div>
+     <div class="pics">${picBox(i+'.front',c.front,'Front *')}${picBox(i+'.back',c.back,'Back')}${picBox(i+'.mf',c.model?.front,'On model, front')}${picBox(i+'.mb',c.model?.back,'On model, back')}</div></div>`).join('')}</div>
+   <button type="button" class="btn sec sm" id="addCol" style="justify-self:start">+ Add a colour</button>
+   <div class="err" id="pErr" role="alert"></div>
+  </form>
+  <div class="df">${isNew?'<span></span>':'<button class="btn bad sm" id="pDel">Delete product</button>'}<button class="btn" id="pSave">${isNew?'Create product':'Save changes'}</button></div>`);
+  const f=$('#pF');
+  const sync=()=>{const d=new FormData(f);p.name=d.get('name');p.cat=d.get('cat');p.price=d.get('price');p.stock=d.get('stock')===''?null:+d.get('stock');
+    p.sizes=d.get('sizes').split(',').map(s=>s.trim()).filter(Boolean);p.details=d.get('details').split('\n').map(s=>s.trim()).filter(Boolean);p.parts=d.get('parts').split('\n').map(s=>s.trim()).filter(Boolean);
+    p.active=!!d.get('active');p.members=!!d.get('members');p.early_until=d.get('early')?new Date(d.get('early')+'T23:59:00').toISOString():null;
+    $$('[data-ci]').forEach(el=>{p.colors[+el.dataset.ci][el.dataset.k]=el.value})};
+  $('#addCol').onclick=()=>{sync();p.colors.push({name:'',hex:'#ffffff',front:'',back:null,model:null});render()};
+  f.addEventListener('click',async e=>{const rm=e.target.closest('[data-rmc]');if(rm){sync();p.colors.splice(+rm.dataset.rmc,1);render();return}
+    const cl=e.target.closest('[data-clear]');if(cl){e.stopPropagation();sync();setPic(cl.dataset.clear,null);render();return}
+    const pk=e.target.closest('[data-pick]');if(pk){sync();const url=await pickImage();if(url){setPic(pk.dataset.pick,url);render()}}});
+  const setPic=(key,url)=>{const[i,k]=key.split('.'),c=p.colors[+i];
+    if(k==='front')c.front=url||'';else if(k==='back')c.back=url;else{c.model=c.model||{front:'',back:null};if(k==='mf')c.model.front=url||'';else c.model.back=url;if(!c.model.front&&!c.model.back)c.model=null}};
+  $('#pSave').onclick=async()=>{sync();$('#pErr').textContent='';const body={...p,price:+p.price,colors:p.colors.map(c=>({...c,model:c.model&&c.model.front?c.model:null}))};
+    try{await api(isNew?'POST':'PUT',isNew?'admin/products':'admin/products/'+encodeURIComponent(p.id),body);toast(isNew?'Product created':'Saved');dlg.close();products()}catch(x){$('#pErr').textContent=x.message}};
+  $('#pDel')?.addEventListener('click',async()=>{if(!confirm(`Delete ${p.name}? To keep it but take it off the shop, untick “Show in the shop” instead.`))return;await api('DELETE','admin/products/'+encodeURIComponent(p.id));toast('Deleted');dlg.close();products()});
+  };render()}
+// pick a file, shrink it to 1600px max and convert to WebP (keeps transparency), then upload
+function pickImage(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';
+  i.onchange=async()=>{const file=i.files[0];if(!file)return res(null);toast('Uploading…');
+    try{const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+      let data=c.toDataURL('image/webp',.88);if(!data.startsWith('data:image/webp'))data=c.toDataURL('image/png');
+      const r=await api('POST','admin/upload',{data});toast('Picture uploaded');res(r.url)}catch(e){toast(e.message);res(null)}};i.click()})}
+
+// ---------- members ----------
+let mtab='members';
+async function members(){
+  const [m,inv]=await Promise.all([api('GET','admin/members'),api('GET','admin/invites')]);
+  const list=m.members.filter(u=>u.member_status!=='none'),others=m.members.filter(u=>u.member_status==='none'),newReq=inv.requests.filter(r=>r.status==='new');
+  $('#bReq').hidden=!newReq.length;$('#bReq').textContent=newReq.length;
+  $('#main').innerHTML=`<div class="head"><h1>Top Members</h1><div class="tools"><a class="btn sec sm" href="/api/admin/export/members.csv">Export CSV</a><button class="btn sm" id="newCode">+ Invite code</button></div></div>
+   <div class="sub-tabs" role="tablist">${[['members',`Members (${list.filter(u=>u.member).length})`],['codes',`Invite codes (${inv.invites.length})`],['requests',`Requests${newReq.length?` (${newReq.length})`:''}`],['accounts',`Other accounts (${others.length})`]].map(([k,n])=>`<button role="tab" data-mt="${k}" aria-selected="${k===mtab}">${n}</button>`).join('')}</div><div id="mBody"></div>`;
+  $$('[data-mt]').forEach(b=>b.onclick=()=>{mtab=b.dataset.mt;members()});
+  $('#newCode').onclick=()=>codeDlg();
+  const B=$('#mBody');
+  if(mtab==='members'||mtab==='accounts'){const rows=mtab==='members'?list:others;
+    B.innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>No.</th><th>Name</th><th>Contact</th><th>Status</th><th class="hide-s">Joined via</th><th class="hide-s">Since</th><th>Valid to</th><th class="num">Orders</th><th></th></tr></thead><tbody>
+     ${rows.map(u=>`<tr><td class="mono">${esc(u.member_no||'—')}</td><td>${esc(u.name)}</td><td>${esc(u.email)}<br><small class="muted">${esc(u.phone)}</small></td><td><span class="pill ${u.member_status}">${esc(u.member_status==='none'?'not a member':u.member_status)}</span></td><td class="hide-s">${esc(u.source||'—')}${u.invite_code?`<br><small class="muted mono">${esc(u.invite_code)}</small>`:''}</td><td class="hide-s">${dt(u.member_since)}</td><td>${u.member_status==='none'?'—':u.member_until?dt(u.member_until):'No end'}</td><td class="num">${u.orders}</td>
+     <td><select data-act="${u.id}" aria-label="Change membership for ${esc(u.name)}"><option value="">Change…</option>${u.member?'<option value="revoke">Revoke</option>':'<option value="activate">Make a member</option>'}<option value="extend">Add 12 months</option><option value="lifetime">No end date</option></select></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${mtab==='members'?'No members yet. Create an invite code and send it to your first members.':'No other accounts.'}</div>`;
+    $$('[data-act]').forEach(s=>s.onchange=async()=>{const a=s.value;if(!a)return;if(a==='revoke'&&!confirm('Revoke this membership? They lose members-only access and pricing straight away.')){s.value='';return}
+      try{await api('PATCH','admin/members/'+s.dataset.act,{action:a,months:12});toast('Membership updated');members()}catch(e){toast(e.message)}})}
+  if(mtab==='codes'){B.innerHTML=inv.invites.length?`<div class="tw"><table><thead><tr><th>Code</th><th>For</th><th class="num">Used</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody>
+     ${inv.invites.map(c=>{const st=c.disabled?'disabled':c.uses>=c.max_uses?'used up':c.expires_at&&c.expires_at<Date.now()?'expired':'active';return`<tr><td class="mono">${esc(c.code)}</td><td>${esc(c.note||'—')}</td><td class="num">${c.uses} / ${c.max_uses}</td><td>${c.expires_at?dt(c.expires_at):'Never'}</td><td><span class="pill ${st==='active'?'active':'cancelled'}">${st}</span></td>
+     <td class="tools"><button class="btn sec sm" data-cp="${esc(c.code)}">Copy</button><button class="btn sec sm" data-dis="${esc(c.code)}" data-on="${c.disabled?0:1}">${c.disabled?'Enable':'Disable'}</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No invite codes yet.</div>';
+    B.onclick=async e=>{const c=e.target.closest('[data-cp]');if(c)copy(inviteMsg(c.dataset.cp),'Invite message copied');const d=e.target.closest('[data-dis]');if(d){await api('PATCH','admin/invites/'+encodeURIComponent(d.dataset.dis),{disabled:d.dataset.on==='1'});members()}}}
+  if(mtab==='requests'){B.innerHTML=inv.requests.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Why Bk</th><th>Status</th><th></th></tr></thead><tbody>
+     ${inv.requests.map(r=>`<tr><td class="muted">${dt(r.created_at)}</td><td>${esc(r.name)}${r.instagram?`<br><small class="muted">${esc(r.instagram)}</small>`:''}</td><td>${esc(r.email)}<br><small class="muted">${esc(r.phone)}</small></td><td style="max-width:280px">${esc(r.note)||'<span class="muted">—</span>'}</td><td><span class="pill ${r.status==='approved'?'active':r.status==='declined'?'cancelled':'new'}">${r.status}</span>${r.code?`<br><small class="mono">${esc(r.code)}</small>`:''}</td>
+     <td class="tools">${r.status==='new'?`<button class="btn sm" data-ap="${r.id}">Approve</button><button class="btn bad sm" data-de="${r.id}">Decline</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No requests yet. People ask for an invite from the Top Members panel in the shop.</div>';
+    B.onclick=async e=>{const a=e.target.closest('[data-ap]'),d=e.target.closest('[data-de]');
+      if(d){await api('POST','admin/requests/'+d.dataset.de,{action:'decline'});members()}
+      if(a){const r=inv.requests.find(x=>x.id==a.dataset.ap),out=await api('POST','admin/requests/'+r.id,{action:'approve'});showCode(out.code,r);members()}}}}
+const inviteMsg=code=>`You're invited to Bk_Luxury Top Members ★\n\nYour invite code: ${code}\nOpen ${location.origin}/#members, choose “I have an invite” and enter the code.\n\nFashion fade, style is eternal.`;
+function showCode(code,who){const msg=inviteMsg(code),wa=who&&waLink(who.phone,msg);
+  openDlg(`<div class="dh"><h2>Invite code ready</h2><button class="btn sec sm" data-close>Done</button></div><div class="db"><div class="code">${esc(code)}</div><p class="hint">Send it to ${who?esc(who.name):'your new member'}. ${who?'It works once and expires in 30 days.':''}</p></div>
+   <div class="df"><button class="btn sec sm" id="cCopy">Copy invite message</button><div class="tools">${who?.email?`<a class="btn sec sm" href="mailto:${esc(who.email)}?subject=${encodeURIComponent('Your Bk_Luxury Top Members invite')}&body=${encodeURIComponent(msg)}">Email it</a>`:''}${wa?`<a class="btn sm" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp</a>`:''}</div></div>`);
+  $('#cCopy').onclick=()=>copy(msg,'Invite message copied')}
+function codeDlg(){openDlg(`<div class="dh"><h2>New invite code</h2><button class="btn sec sm" data-close>Close</button></div>
+  <form class="db" id="cF"><label>Who is it for? <small>only you see this</small><input name="note" placeholder="e.g. Launch guest list, or a person's name"></label>
+   <div class="grid3"><label>Times it can be used<input name="max_uses" type="number" min="1" max="1000" value="1"></label><label>Expires after (days) <small>blank = never</small><input name="days" type="number" min="1"></label><label>Custom code <small>optional</small><input name="code" placeholder="BK-VIP-2026" style="text-transform:uppercase"></label></div>
+   <div class="err" id="cErr" role="alert"></div></form>
+  <div class="df"><span></span><button class="btn" id="cMake">Create code</button></div>`);
+  $('#cMake').onclick=async()=>{try{const r=await api('POST','admin/invites',Object.fromEntries(new FormData($('#cF'))));mtab='codes';members();showCode(r.invite.code)}catch(e){$('#cErr').textContent=e.message}}}
+
+// ---------- settings ----------
+async function settings(){const [r,a]=await Promise.all([api('GET','admin/settings'),api('GET','admin/admins')]);const s=r.settings,v=x=>x??'';
+  $('#main').innerHTML=`<div class="head"><h1>Settings</h1></div>
+  <form id="sF" style="display:grid;gap:18px">
+   <div class="card" style="display:grid;gap:12px"><h2>Store</h2>
+    <div class="grid3"><label>Store name<input name="store_name" value="${esc(s.store_name)}"></label><label>WhatsApp number <small>with country code</small><input name="whatsapp" value="${esc(s.whatsapp)}" placeholder="2348012345678"></label><label>Order email<input name="email" type="email" value="${esc(s.email)}"></label></div>
+    <label>Announcement <small>a short line on the home page, blank = none</small><input name="announcement" value="${esc(s.announcement)}" maxlength="160" placeholder="e.g. Free Lagos delivery this weekend"></label></div>
+   <div class="card" style="display:grid;gap:12px"><h2>Money and delivery</h2>
+    <div class="grid2"><label>Naira per US dollar<input name="usd" type="number" min="1" value="${s.rates.USD}"></label><label>Naira per euro<input name="eur" type="number" min="1" value="${s.rates.EUR}"></label></div>
+    <div class="grid3"><label>Delivery in Lagos (₦)<input name="d_lagos" type="number" min="0" step="100" value="${v(s.delivery.lagos)}"></label><label>Rest of Nigeria (₦)<input name="d_nigeria" type="number" min="0" step="100" value="${v(s.delivery.nigeria)}"></label><label>International (₦)<input name="d_intl" type="number" min="0" step="100" value="${v(s.delivery.international)}"></label></div>
+    <p class="hint">Leave a delivery fee blank to confirm it on WhatsApp per order.</p></div>
+   <div class="card" style="display:grid;gap:12px"><h2>Top Members</h2>
+    <label class="chk"><input type="checkbox" name="members_open"${s.members_open?' checked':''}> Show Top Members in the shop (join, request an invite, sign in)</label>
+    <div class="grid3"><label>Member discount (%)<input name="member_discount" type="number" min="0" max="90" value="${s.member_discount}"></label><label>Membership price (₦) <small>0 = invite only</small><input name="membership_price" type="number" min="0" step="500" value="${s.membership_price||0}"></label><label>Paid membership lasts (months)<input name="membership_months" type="number" min="1" max="60" value="${s.membership_months}"></label></div>
+    ${!s.whatsapp?'<div class="warnbox">Add your WhatsApp number above. Customers pay on WhatsApp: the checkout button opens a chat with their order, and a membership price above 0 shows a “Join on WhatsApp” option.</div>':'<p class="hint">Customers pay on WhatsApp: checkout opens a chat with '+esc(s.whatsapp)+' holding their order. Mark orders paid here once the money is in.</p>'}</div>
+   <div class="tools"><button class="btn">Save settings</button><span class="err" id="sErr"></span></div>
+  </form>
+  <div class="two">
+   <div class="card"><h2>Admins</h2><table>${a.admins.map(x=>`<tr><td>${esc(x.name||'—')}<br><small class="muted">${esc(x.email)}</small></td><td class="num">${x.id===ME.id?'<span class="pill">you</span>':`<button class="btn bad sm" data-rma="${x.id}">Remove</button>`}</td></tr>`).join('')}</table>
+    <form id="aF" style="display:grid;gap:10px;margin-top:14px"><b style="font-size:14px">Add an admin</b><div class="grid2"><label>Name<input name="name"></label><label>Email<input name="email" type="email" required></label></div><label>Temporary password <small>at least 8 characters, ask them to change it</small><input name="password" type="text" minlength="8" required></label><button class="btn sec sm" style="justify-self:start">Add admin</button></form></div>
+   <div class="card"><h2>Your password</h2><form id="pwF" style="display:grid;gap:10px"><label>Current password<input name="old" type="password" autocomplete="current-password" required></label><label>New password<input name="new" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn sec sm" style="justify-self:start">Change password</button></form></div>
+  </div>`;
+  $('#sF').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),n=x=>x===''?null:+x;
+    try{await api('PUT','admin/settings',{store_name:d.store_name,whatsapp:d.whatsapp,email:d.email,announcement:d.announcement,rates:{USD:+d.usd,EUR:+d.eur},delivery:{lagos:n(d.d_lagos),nigeria:n(d.d_nigeria),international:n(d.d_intl)},members_open:!!d.members_open,member_discount:+d.member_discount,membership_price:+d.membership_price,membership_months:+d.membership_months});toast('Settings saved');settings()}catch(x){$('#sErr').textContent=x.message}};
+  $('#aF').onsubmit=async e=>{e.preventDefault();try{await api('POST','admin/admins',Object.fromEntries(new FormData(e.target)));toast('Admin added');settings()}catch(x){toast(x.message)}};
+  $('#pwF').onsubmit=async e=>{e.preventDefault();try{await api('POST','auth/password',Object.fromEntries(new FormData(e.target)));toast('Password changed');e.target.reset()}catch(x){toast(x.message)}};
+  $$('[data-rma]').forEach(b=>b.onclick=async()=>{if(!confirm('Remove admin access for this person?'))return;await api('DELETE','admin/admins/'+b.dataset.rma);settings()})}
+
+start().catch(()=>showLogin());
+})();
+</script>
+</body>
+</html>

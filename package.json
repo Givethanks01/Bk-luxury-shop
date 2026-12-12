@@ -1,0 +1,12 @@
+{
+  "name": "bk-luxury-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bk_Luxury Worldwide store: shop, Top Members and admin portal. No npm packages needed.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/test.js",
+    "create-admin": "node server/server.js create-admin"
+  }
+}
